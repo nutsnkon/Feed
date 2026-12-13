@@ -7,14 +7,20 @@ let added = 0;
 
 for (const feed of RSS_FEEDS.split(/[\s,]+/).filter(Boolean)) {
   try {
-    const xml = await (await fetch(feed)).text();
-    for (const [, item] of [...xml.matchAll(/<item[\s>]([\s\S]*?)<\/item>/g)].slice(0, 5)) {
+    const r0 = await fetch(feed, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; KhaoFeedBot/1.0)', accept: 'application/rss+xml, application/xml, text/xml' } });
+    const xml = await r0.text();
+    const items = [...xml.matchAll(/<(item|entry)[\s>]([\s\S]*?)<\/\1>/g)].map(m => m[2]);
+    console.log(`ฟีด ${feed} | สถานะ ${r0.status} | ${r0.headers.get('content-type')} | พบ ${items.length} ข่าว`);
+    if (!items.length) { console.log('ตัวอย่างที่ได้รับ:', xml.slice(0, 300)); process.exitCode = 1; }
+    for (const item of items.slice(0, 5)) {
       if (added >= 8) break;
       const tag = t => clean(item.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`))?.[1]);
-      const url = tag('link'), title = tag('title'), text = tag('description').slice(0, 2000);
-      if (!/^https?:\/\//.test(url) || text.length < 80) continue;
-      const old = await (await fetch(`${SUPABASE_URL}/rest/v1/news?select=id&source_url=eq.${encodeURIComponent(url)}`, { headers: db })).json();
-      if (old.length) continue;
+      const url = tag('link') || item.match(/<link[^>]*href="([^"]+)"/)?.[1] || '', title = tag('title');
+      const text = [tag('content:encoded'), tag('description'), tag('content'), tag('summary')].sort((a, b) => b.length - a.length)[0].slice(0, 2000);
+      if (!/^https?:\/\//.test(url) || text.length < 80) { console.log(`ข้าม: ลิงก์ "${url}" เนื้อหายาว ${text.length}`); continue; }
+      const q = await fetch(`${SUPABASE_URL}/rest/v1/news?select=id&source_url=eq.${encodeURIComponent(url)}`, { headers: db });
+      if (!q.ok) throw new Error(`Supabase ${q.status} ${await q.text()}`);
+      if ((await q.json()).length) { console.log('ข้าม: มีข่าวนี้แล้ว', url); continue; }
       await new Promise(r => setTimeout(r, 7000)); // เว้นจังหวะ กันชนโควตาฟรี
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
         method: 'POST',
@@ -30,7 +36,7 @@ for (const feed of RSS_FEEDS.split(/[\s,]+/).filter(Boolean)) {
       const out = (await res.json()).candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
       try {
         const n = JSON.parse(out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1));
-        if (!CATS.includes(n.category) || n.points?.length !== 3) continue;
+        if (!CATS.includes(n.category) || n.points?.length !== 3) { console.log('ข้าม: AI ตอบผิดรูปแบบ', out.slice(0, 200)); continue; }
         const ins = await fetch(`${SUPABASE_URL}/rest/v1/news`, { method: 'POST', headers: db,
           body: JSON.stringify({ title: n.title, category: n.category, points: n.points, tags: n.tags, summary: n.summary, source_url: url }) });
         if (!ins.ok) throw new Error(await ins.text());
