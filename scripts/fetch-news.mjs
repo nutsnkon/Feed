@@ -2,7 +2,9 @@ const { SUPABASE_URL, SUPABASE_SERVICE_KEY: KEY, GEMINI_API_KEY, GEMINI_MODEL, R
 const db = { apikey: KEY, 'content-type': 'application/json', ...(KEY.startsWith('eyJ') && { authorization: `Bearer ${KEY}` }) };
 const MODEL = GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const CATS = ['ข่าวด่วน', 'ไอที', 'เศรษฐกิจ', 'กีฬา'];
-const clean = s => (s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').trim();
+const ENT = { lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", nbsp: ' ', amp: '&' };
+const decode = s => s.replace(/&(lt|gt|quot|apos|#39|nbsp|amp);/g, (_, k) => ENT[k]);
+const clean = s => decode(decode((s || '').replace(/<!\[CDATA\[|\]\]>/g, '')).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 let added = 0;
 
 for (const feed of RSS_FEEDS.split(/[\s,]+/).filter(Boolean)) {
