@@ -78,7 +78,7 @@ function Game({close,toast}){
  </Modal>;
 }
 
-const CHANNELS=[['Thai PBS','UC5TOFhyb_LxL2VG_Zenhpzw'],['TNN','UCqUBA96OsqMgSFvTwLXY9yw'],['ไทยรัฐ','UCrFDdD-EE05N7gjwZho2wqw'],['อสมท','UC3SaG2jCoWuI50eC41OJ53Q'],['อมรินทร์','UCzMoibQRslh_1bTuW0YXc6A'],['PPTV','UC7FCQJFK1sfwD_uobB45Xng']];
+const CHANNELS=[['Thai PBS','UC5TOFhyb_LxL2VG_Zenhpzw'],['TNN','UCqUBA96OsqMgSFvTwLXY9yw'],['ไทยรัฐ','UCrFDdD-EE05N7gjwZho2wqw'],['อสมท','UC3SaG2jCoWuI50eC41OJ53Q'],['อมรินทร์','UCzMoibQRslh_1bTuW0YXc6A'],['PPTV','UC7FCQJFK1sfwD_uobB45Xng'],['BBC News ไทย','UCuO3Kt58tnucNMQVDaKDjWw'],['ครอบครัวข่าว 3','UCirZPTc9IoKM_DsA9aKbc4g']];
 
 // สลับทีละช่อง: คลิปใหม่สุดของทุกช่อง แล้วคลิปถัดไปของทุกช่อง
 const clip=n=>({listType:'playlist',list:'UUSH'+CHANNELS[n%CHANNELS.length][1].slice(2),index:Math.floor(n/CHANNELS.length)});
