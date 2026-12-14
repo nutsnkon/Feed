@@ -181,7 +181,7 @@ function App(){
   NEWS=data.map(r=>{const [e,...g]=STYLE[r.category]||STYLE['ข่าวด่วน'];L[r.id]=r.likes.some(x=>x.user_id===u?.id);
    Cm[r.id]=r.comments.sort((a,b)=>a.id-b.id).map(c=>({id:c.id,uid:c.user_id,name:c.name,text:c.body,likes:c.comment_likes.length,liked:c.comment_likes.some(x=>x.user_id===u?.id)}));
    return {id:r.id,c:r.category,e,g,t:r.title,p:r.points,h:r.tags,full:r.summary,url:r.source_url,l:r.likes.length-(L[r.id]?1:0)}});
-  STORIES=NEWS.slice(0,4).map(x=>[x.e,x.c,[x.t,x.p[0]],x.g[0]]); const {data:feedPosts}=await sb.from('feed_posts').select('*').order('created_at',{ascending:false}).limit(30);setPosts(feedPosts||[]);
+  STORIES=NEWS.slice(0,4).map(x=>[x.e,x.c,[x.t,x.p[0]],x.g[0]]); 
   setLikes(L);setComments(Cm);setTick(t=>t+1);
   const hit=NEWS.find(x=>location.hash==='#news-'+x.id);if(hit)setModal(m=>m||{k:'read',n:hit});
  };
