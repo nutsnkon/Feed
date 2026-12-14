@@ -155,11 +155,13 @@ function App(){
  useEffect(()=>{if(msg){const t=setTimeout(()=>setMsg(''),2500);return()=>clearTimeout(t)}},[msg]);
  const close=()=>setModal(null);
  const [,setTick]=useState(0);
+ const limRef=React.useRef(30),[more,setMore]=useState(false),[busy,setBusy]=useState(false);
  const reload=async()=>{
   const {data:{session}}=await sb.auth.getSession(),u=session?.user;
   setUser(u?{id:u.id,name:u.user_metadata?.full_name||u.email.split('@')[0]}:null);
-  const {data,error}=await sb.from('news').select('*,likes(user_id),comments(*,comment_likes(user_id))').order('created_at',{ascending:false}).limit(30);
+  const {data,error}=await sb.from('news').select('*,likes(user_id),comments(*,comment_likes(user_id))').order('created_at',{ascending:false}).limit(limRef.current);
   if(error)return setMsg('โหลดข่าวไม่สำเร็จ');
+  setMore(data.length===limRef.current);
   const L={},Cm={};
   NEWS=data.map(r=>{const [e,...g]=STYLE[r.category]||STYLE['ข่าวด่วน'];L[r.id]=r.likes.some(x=>x.user_id===u?.id);
    Cm[r.id]=r.comments.sort((a,b)=>a.id-b.id).map(c=>({id:c.id,uid:c.user_id,name:c.name,text:c.body,likes:c.comment_likes.length,liked:c.comment_likes.some(x=>x.user_id===u?.id)}));
@@ -198,45 +200,4 @@ function App(){
   </div>
   <main className="space-y-3 mt-2">
   {!list.length&&<p className="text-center p-8">ไม่พบข่าว ลองล้างคำค้นหาหรือเลือกหมวด “ทั้งหมด”</p>}
-  {list.map(n=>{const cs=comments[n.id]||[];return <article key={n.id} className={'overflow-hidden '+card}>
-   <img src={art(n.e,...n.g)} alt={n.t} className="w-full aspect-video"/>
-   <div className="p-4 space-y-2"><span className={'text-sm font-bold '+(n.c==='ข่าวด่วน'?'text-rose-500':'text-blue-600')}>{n.c}</span>
-    <h2 className="text-xl font-bold">{n.t}</h2><ul className="list-disc pl-5">{n.p.map(p=><li key={p}>{p}</li>)}</ul>
-    <div className="flex gap-3 text-blue-600">{n.h.map(h=><button key={h} onClick={()=>{setTag(h);setCat('ทั้งหมด')}}>#{h}</button>)}</div>
-    <button className="font-bold underline" onClick={()=>setModal({k:'read',n})}>อ่านฉบับเต็ม</button>
-    {n.url&&<a className="ml-4 text-blue-600" href={n.url} target="_blank" rel="noopener">ต้นฉบับ</a>}
-    <div className="flex gap-5 pt-2">
-     <button aria-label="ถูกใจ" aria-pressed={!!likes[n.id]} className={'flex gap-1 '+(likes[n.id]?'text-rose-500':'')} onClick={()=>sb?toggle('likes','news_id',n.id,likes[n.id]):flip(setLikes,n.id)}><Heart fill={likes[n.id]?'currentColor':'none'}/>{n.l+(likes[n.id]?1:0)}</button>
-     <button aria-label="คอมเมนต์" className="flex gap-1" onClick={()=>flip(setOpen,n.id)}><MessageCircle/>{cs.length}</button>
-     <button aria-label="แชร์" onClick={()=>setModal({k:'share',n})}><Share2/></button>
-     <Speak n={n}/>
-     <button aria-label="บันทึก" className="ml-auto" onClick={()=>{flip(setSaved,n.id);setMsg(saved[n.id]?'นำออกจากที่บันทึกแล้ว':'บันทึกข่าวแล้ว')}}><Bookmark fill={saved[n.id]?'currentColor':'none'}/></button>
-    </div>
-    {!sb&&<button className="w-full flex justify-center gap-2 rounded-xl py-2 bg-teal-600 text-white font-bold" onClick={()=>setModal({k:'support',n})}><HeartHandshake/>สนับสนุนข่าวนี้</button>}
-    {open[n.id]&&<div className="space-y-2">
-     {cs.map(c=><div key={c.id} className="rounded-xl bg-slate-500/10 p-3"><b>{c.name}</b><Badge m={c.uid===user?.id?members[c.uid]:c.badge}/><p className="break-words">{c.text}</p>
-      <div className="flex gap-4 text-sm"><button className={'flex gap-1 '+(c.liked?'text-rose-500':'')} aria-label="ถูกใจคอมเมนต์" onClick={()=>sb?toggle('comment_likes','comment_id',c.id,c.liked):edit(n.id,l=>l.map(x=>x.id===c.id?{...x,liked:!x.liked,likes:x.likes+(x.liked?-1:1)}:x))}><Heart size={16}/>{c.likes}</button>
-      {c.uid===user?.id&&<button aria-label="ลบคอมเมนต์" onClick={()=>{if(sb)return run(sb.from('comments').delete().eq('id',c.id),'ลบคอมเมนต์แล้ว');edit(n.id,l=>l.filter(x=>x.id!==c.id));setMsg('ลบคอมเมนต์แล้ว')}}><Trash2 size={16}/></button>}</div></div>)}
-     {user?<form className="flex gap-2" onSubmit={e=>send(e,n.id)}><input className="f" placeholder="เขียนคอมเมนต์" value={draft[n.id]||''} onChange={e=>setDraft({...draft,[n.id]:e.target.value})}/><button className="b" aria-label="ส่ง"><Send size={18}/></button></form>
-     :<button className="b w-full" onClick={()=>setModal({k:'login'})}>เข้าสู่ระบบเพื่อคอมเมนต์</button>}
-    </div>}
-   </div></article>})}
-  </main>
-  {!sb&&<><section className={'mt-3 p-4 space-y-2 '+card}><h2 className="font-bold text-lg">สมัครผู้สนับสนุนรายเดือน</h2><p className="text-sm opacity-70">จำลอง ไม่มีการตัดเงิน ไม่สมัครก็อ่านได้ครบ</p>
-   <div className="flex gap-2">{[['Supporter',59],['VIP',199]].map(([m,p])=><button key={m} className="flex-1 border border-amber-500 rounded-xl p-2" onClick={()=>{if(!user)return setModal({k:'login'});const on=members[user.id]===m;setMembers({...members,[user.id]:on?null:m});setMsg(on?'ยกเลิกสมาชิกแล้ว':'สมัคร '+m+' สำเร็จ')}}>{user&&members[user.id]===m?'ยกเลิก '+m:m+' '+p+'฿/เดือน'}</button>)}</div></section>
-  <section className={'mt-3 p-4 space-y-2 '+card}><h2 className="font-bold text-lg">ผู้สนับสนุนล่าสุด</h2>{sups.slice(0,8).map(s=><p key={s.id}><b>{s.name}</b> {s.amt}฿ <span className="opacity-70">{s.msg}</span></p>)}</section></>}
-  {story!==null&&<Story i={story} setI={setStory}/>}
-  {modal?.k==='game'&&<Game close={close} toast={setMsg}/>}
-  {modal?.k==='login'&&sb&&<CloudLogin close={close} toast={setMsg}/>}
-  {modal?.k==='login'&&!sb&&<Login close={close} toast={setMsg} done={(id,name)=>{setUser({id,name});close();setMsg('เข้าสู่ระบบสำเร็จ')}}/>}
-  {modal?.k==='support'&&<Support news={modal.n} user={user} close={close} add={s=>{setSups(l=>[s,...l]);close();setMsg('ขอบคุณที่สนับสนุน!')}}/>}
-  {modal?.k==='read'&&<Modal title={modal.n.t} close={close}><img alt="" src={art(modal.n.e,...modal.n.g)} className="rounded-xl"/>{modal.n.p.map(p=><p key={p}>• {p}</p>)}<p className="leading-8">{modal.n.full}</p></Modal>}
-  {modal?.k==='share'&&<Modal title="แชร์ข่าว" close={close}><input id="lnk" readOnly className="f" value={link(modal.n)}/><button className="b w-full flex justify-center gap-2" onClick={copy}><Copy/>คัดลอกลิงก์</button>
-   <div className="flex gap-2">{[['LINE','https://social-plugins.line.me/lineit/share?url='],['Facebook','https://www.facebook.com/sharer/sharer.php?u='],['X','https://twitter.com/intent/tweet?url=']].map(([l,u])=><a key={l} target="_blank" rel="noopener" className="flex-1 text-center border rounded-xl py-2" href={u+encodeURIComponent(link(modal.n))} onClick={()=>setMsg('กำลังเปิด '+l)}>{l}</a>)}</div></Modal>}
-  {msg&&<div role="status" className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none" style={{paddingBottom:'calc(1rem + env(safe-area-inset-bottom,0px))'}}><span className="rounded-full bg-slate-800 text-white px-5 py-2 shadow-lg">{msg}</span></div>}
- </div>;
-}
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
-</script>
-</body>
-</html>
+  {list.map(n=>{const cs=comments[n.id]||[];return <
