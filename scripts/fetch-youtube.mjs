@@ -1,3 +1,4 @@
+import { writeFile } from 'node:fs/promises';
 const { YOUTUBE_API_KEY: KEY } = process.env;
 if (!KEY) throw new Error('Missing YOUTUBE_API_KEY');
 const base='https://www.googleapis.com/youtube/v3';
@@ -8,7 +9,7 @@ search.searchParams.set('publishedAfter',since); search.searchParams.set('maxRes
 search.searchParams.set('regionCode','TH'); search.searchParams.set('q','ข่าว ตลก การ์ตูน คลิปสั้น'); search.searchParams.set('key',KEY);
 const sr=await fetch(search); if(!sr.ok) throw new Error('YouTube search '+sr.status+' '+await sr.text());
 const ids=(await sr.json()).items?.map(x=>x.id?.videoId).filter(Boolean)||[];
-if(!ids.length){await Bun.write('trending.json','[]');process.exit(0)}
+if(!ids.length){await writeFile('trending.json','[]');process.exit(0)}
 const details=new URL(base+'/videos'); details.searchParams.set('part','snippet,statistics'); details.searchParams.set('id',ids.join(',')); details.searchParams.set('key',KEY);
 const dr=await fetch(details); if(!dr.ok) throw new Error('YouTube videos '+dr.status+' '+await dr.text());
 const now=Date.now(); const items=(await dr.json()).items||[];
