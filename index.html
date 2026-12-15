@@ -90,14 +90,14 @@ const clip=n=>({listType:'playlist',list:'UUSH'+CHANNELS[n%CHANNELS.length][1].s
 
 function Clips(){
  const box=React.useRef(),player=React.useRef(),turn=React.useRef(0),last=React.useRef(0),on=React.useRef(false);
- const [n,setN]=useState(0),[ready,setReady]=useState(false),[started,setStarted]=useState(false);
- const go=x=>{const p=player.current;if(!p?.loadPlaylist)return;turn.current=Math.max(0,x);setN(turn.current);last.current=Date.now();
+ const [n,setN]=useState(()=>{try{return Number(localStorage.getItem('kf_clip_index')||0)}catch{return 0}}),[ready,setReady]=useState(false),[started,setStarted]=useState(false);
+ const go=x=>{const p=player.current;if(!p?.loadPlaylist)return;turn.current=Math.max(0,x);setN(turn.current);last.current=Date.now();try{localStorage.setItem('kf_clip_index',String(turn.current+1))}catch{}
   on.current?p.loadPlaylist(clip(turn.current)):p.cuePlaylist(clip(turn.current))};
  const next=()=>{if(on.current&&Date.now()-last.current>1500)go(turn.current+1)};
  useEffect(()=>{
   const make=()=>{const el=document.createElement('div');box.current.appendChild(el);
    player.current=new YT.Player(el,{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
-    onReady:e=>{e.target.cuePlaylist(clip(0));setReady(true)},
+    onReady:e=>{turn.current=n; e.target.cuePlaylist(clip(turn.current)); try{localStorage.setItem('kf_clip_index',String(turn.current+1))}catch{}; setReady(true)},
     onStateChange:e=>{if(e.data===0)next()},
     onError:()=>setTimeout(next,1600)}})};
   if(window.YT?.Player)make();else{window.onYouTubeIframeAPIReady=make;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.body.appendChild(t)}
