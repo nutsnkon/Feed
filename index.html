@@ -137,12 +137,13 @@ function Story({i,setI}){
  const go=d=>{const x=s+d;if(x>=STORIES.length*2)return setI(null);setS(Math.max(0,x));setN(0)};
  useEffect(()=>{const t=setTimeout(()=>n>=100?go(1):setN(n+2),100);return()=>clearTimeout(t)},[n,s]);
  const [e,name,slides,color]=STORIES[s>>1];
+ const queries={'ฝนใต้':'ข่าวฝนภาคใต้','จราจร':'ข่าวจราจรล่าสุด','แชมป์ใหม่':'กีฬาข่าวเยาวชน','เตือนภัย':'เตือนภัยไซเบอร์'};
  return <div className="fixed inset-0 z-40 text-white flex flex-col p-4" style={{background:color,paddingTop:'calc(1rem + env(safe-area-inset-top,0px))'}}>
   <div className="flex gap-1">{[0,1].map(k=><div key={k} className="h-1 flex-1 bg-white/30 rounded"><div className="h-1 bg-white rounded" style={{width:(k<s%2?100:k===s%2?n:0)+'%'}}/></div>)}</div>
   <div className="flex justify-between py-3 font-bold"><span>{e} {name}</span><button aria-label="ปิด" onClick={()=>setI(null)}><X/></button></div>
-  <div className="relative flex-1 flex flex-col items-center justify-center text-center gap-6"><div className="text-8xl">{e}</div><p className="text-3xl font-bold">{slides[s%2]}</p>
-   <button aria-label="สไลด์ก่อนหน้า" className="absolute inset-y-0 left-0 w-1/2 text-left text-4xl" onClick={()=>go(-1)}>‹</button>
-   <button aria-label="สไลด์ถัดไป" className="absolute inset-y-0 right-0 w-1/2 text-right text-4xl" onClick={()=>go(1)}>›</button></div>
+  <div className="relative flex-1 flex flex-col items-center justify-center text-center gap-3"><div className="w-full max-w-sm aspect-[9/16] overflow-hidden rounded-2xl bg-black shadow-2xl"><iframe title={name} className="h-full w-full" src={'https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(queries[name]||name)} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen/></div><p className="text-xl font-bold">{slides[s%2]}</p>
+   <button aria-label="สตอรี่ก่อนหน้า" className="absolute inset-y-0 left-0 w-1/3 text-left text-4xl" onClick={()=>go(-1)}>‹</button>
+   <button aria-label="สตอรี่ถัดไป" className="absolute inset-y-0 right-0 w-1/3 text-right text-4xl" onClick={()=>go(1)}>›</button></div>
  </div>;
 }
 
