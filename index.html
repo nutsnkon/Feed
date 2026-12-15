@@ -13,6 +13,8 @@ body{font-family:Anuphan,sans-serif;margin:0}
 :root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 .f{width:100%;border:1px solid #8886;border-radius:12px;padding:10px 12px;background:transparent}
 .b{background:#2743d6;color:#fff;border-radius:12px;padding:10px 16px;font-weight:700}
+.no-scrollbar{scrollbar-width:none;-ms-overflow-style:none}
+.no-scrollbar::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950">
@@ -101,7 +103,7 @@ function Clips(){
  const chip='rounded-full px-3 py-1 border border-slate-400/40 whitespace-nowrap ';
  return <section id="clips" className="mt-3 p-3 space-y-2 bg-white dark:bg-slate-900 sm:rounded-2xl">
   <h2 className="font-bold text-lg">คลิปสั้นข่าว</h2>
-  <div className="flex gap-2 overflow-x-auto">{CHANNELS.map((c,k)=><button key={c[1]} onClick={()=>go(n-n%CHANNELS.length+k)} className={chip+(k===n%CHANNELS.length?'bg-blue-700 text-white':'')}>{c[0]}</button>)}</div>
+  <div className="flex gap-2 overflow-x-auto no-scrollbar">{CHANNELS.map((c,k)=><button key={c[1]} onClick={()=>go(n-n%CHANNELS.length+k)} className={chip+(k===n%CHANNELS.length?'bg-blue-700 text-white':'')}>{c[0]}</button>)}</div>
   <div ref={box} className="w-full max-w-[320px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black"/>
   {!started&&<button className="b w-full" disabled={!ready} onClick={start}>{ready?'▶ เล่นต่อเนื่องแบบมีเสียง':'กำลังโหลด…'}</button>}
   <div className="flex justify-center gap-3"><button className={chip} onClick={()=>go(n-1)}>ก่อนหน้า</button><button className={chip} onClick={()=>go(n+1)}>ถัดไป</button></div>
@@ -209,10 +211,13 @@ function App(){
   <div className={'flex justify-around py-3 my-2 '+card}>{STORIES.map((s,i)=><button key={i} onClick={()=>setStory(i)} className="text-xs"><div className="w-16 h-16 rounded-full p-[3px] bg-gradient-to-tr from-amber-400 via-rose-500 to-fuchsia-600 mb-1"><div className="h-full rounded-full grid place-items-center text-2xl bg-white dark:bg-slate-900">{s[0]}</div></div>{s[1]}</button>)}</div>
   <div className="px-3 space-y-2 lg:px-0">
    <label className="relative block md:hidden"><Search size={18} className="absolute left-3 top-3 opacity-50"/><input className="f" style={{paddingLeft:38}} placeholder="ค้นหาข่าว" value={q} onChange={e=>setQ(e.target.value)}/></label>
-   <div className="flex gap-2 overflow-x-auto pb-1">{['ทั้งหมด','ข่าวด่วน','ไอที','เศรษฐกิจ','กีฬา','ที่บันทึกไว้'].map(c=><button key={c} onClick={()=>{setCat(c);setTag('')}} className={'whitespace-nowrap rounded-full px-4 py-1 border border-slate-400/40 '+(cat===c?'bg-blue-700 text-white':'')}>{c}</button>)}</div>
+   <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">{['ทั้งหมด','ข่าวด่วน','ไอที','เศรษฐกิจ','กีฬา','ที่บันทึกไว้'].map(c=><button key={c} onClick={()=>{setCat(c);setTag('')}} className={'whitespace-nowrap rounded-full px-4 py-1 border border-slate-400/40 '+(cat===c?'bg-blue-700 text-white':'')}>{c}</button>)}</div>
    {tag&&<button className="text-blue-600" onClick={()=>setTag('')}>#{tag} ✕ ล้างตัวกรอง</button>}
    <p className="text-xs opacity-60">{sb?'สรุปโดย AI อาจผิดพลาดได้ โปรดตรวจกับต้นฉบับ':'ข่าวตัวอย่างสมมติ อ่านฟรีทุกชิ้น'}</p>
   </div>
+  <section className={'relative overflow-hidden p-4 text-white '+card} style={{background:'linear-gradient(135deg,#1d4ed8,#7c3aed)'}}>
+   <div className="relative space-y-2"><span className="inline-block rounded-full bg-white/20 px-3 py-1 text-sm font-bold">ข่าวเด่นวันนี้</span><h2 className="text-2xl font-bold leading-tight">{NEWS[0]?.t||'ติดตามข่าวเด่นล่าสุด'}</h2><p className="text-sm text-white/85">{NEWS[0]?.p?.[0]||'รวมประเด็นสำคัญที่กำลังได้รับความสนใจ'}</p><button className="rounded-xl bg-white px-4 py-2 font-bold text-blue-700" onClick={()=>NEWS[0]&&setModal({k:'read',n:NEWS[0]})}>อ่านข่าวเด่น</button></div>
+  </section>
   <Clips/>
   <main id="news-feed" className="space-y-3 mt-2 scroll-mt-24"><section className="p-3 bg-white dark:bg-slate-900 sm:rounded-2xl"><button className="b w-full" onClick={()=>user?setModal({k:"upload"}):setModal({k:"login"})}>＋ สร้างโพสต์รูปภาพหรือวิดีโอ</button></section>{posts.map(p=><article key={p.id} className="overflow-hidden bg-white dark:bg-slate-900 sm:rounded-2xl"><div className="p-3 font-bold">{p.display_name||"ผู้อ่าน"} <span className="ml-2 text-xs opacity-50">{new Date(p.created_at).toLocaleString("th-TH")}</span></div>{p.media_type==="video"?<video src={p.media_url} controls playsInline className="w-full max-h-[600px] bg-black"/>:<img src={p.media_url} alt={p.caption||"ภาพจากสมาชิก"} loading="lazy" className="w-full max-h-[700px] object-contain bg-black/5"/>}{p.caption&&<p className="px-4 py-3 whitespace-pre-wrap">{p.caption}</p>}</article>)}
   {!list.length&&<p className="text-center p-8">ไม่พบข่าว ลองล้างคำค้นหาหรือเลือกหมวด “ทั้งหมด”</p>}
