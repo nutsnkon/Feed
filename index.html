@@ -103,7 +103,7 @@ function Clips(){
  const chip='rounded-full px-3 py-1 border border-slate-400/40 whitespace-nowrap ';
  return <section id="clips" className="mt-3 p-3 space-y-2 bg-white dark:bg-slate-900 sm:rounded-2xl">
   <h2 className="font-bold text-lg">คลิปสั้นข่าว</h2>
-  <div className="flex gap-2 overflow-x-auto no-scrollbar">{CHANNELS.map((c,k)=><button key={c[1]} onClick={()=>go(n-n%CHANNELS.length+k)} className={chip+(k===n%CHANNELS.length?'bg-blue-700 text-white':'')}>{c[0]}</button>)}</div>
+  <p className="text-sm opacity-70">รวมคลิปข่าวจากทุกช่อง เล่นต่อเนื่องสลับช่องอัตโนมัติ</p>
   <div ref={box} className="w-full max-w-[320px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black"/>
   {!started&&<button className="b w-full" disabled={!ready} onClick={start}>{ready?'▶ เล่นต่อเนื่องแบบมีเสียง':'กำลังโหลด…'}</button>}
   <div className="flex justify-center gap-3"><button className={chip} onClick={()=>go(n-1)}>ก่อนหน้า</button><button className={chip} onClick={()=>go(n+1)}>ถัดไป</button></div>
