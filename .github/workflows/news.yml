@@ -26,4 +26,8 @@ jobs:
           git config user.name "KhaoFeed Bot"
           git config user.email "actions@users.noreply.github.com"
           git add news-images.json news-times.json
-          git diff --cached --quiet || (git commit -m "Update news images" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "Update news images"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
