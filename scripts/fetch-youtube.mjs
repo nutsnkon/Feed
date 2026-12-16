@@ -20,24 +20,3 @@ if(!videos.length)throw Error('No videos retrieved');
 const unique=[...new Map(videos.map(v=>[v.id,v])).values()].sort((a,b)=>b.view_count-a.view_count||Date.parse(b.published_at)-Date.parse(a.published_at));
 await writeFile('trending.json',JSON.stringify(unique,null,2)+'\n');
 
-const shorts=[];
-try{
- const key=process.env.YOUTUBE_API_KEY;
- if(!key)throw Error('Missing key');
- for(let i=0;i<unique.length;i+=50){
- const batch=unique.slice(i,i+50);
- const url=new URL('https://www.googleapis.com/youtube/v3/videos');
- url.searchParams.set('part','contentDetails,status,snippet');
- url.searchParams.set('id',batch.map(v=>v.id).join(','));
- const response=await fetch(url,{headers:{'x-goog-api-key':key}});
- if(!response.ok)throw Error('YouTube API '+response.status);
- for(const d of (await response.json()).items||[]){
- const m=(d.contentDetails?.duration||'').match(/^PT(?:([0-9]+)H)?(?:([0-9]+)M)?(?:([0-9]+)S)?$/);
- if(!m||d.snippet?.liveBroadcastContent!=='none'||!d.status?.embeddable||d.status?.privacyStatus!=='public')continue;
- const seconds=(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);
- if(seconds<1||seconds>30)continue;
- const v=batch.find(x=>x.id===d.id);if(v)shorts.push({...v,duration_seconds:seconds});
- }
- }
-}catch(e){console.warn('Shorts unavailable:',e.message);shorts.length=0}
-await writeFile('story-shorts.json',JSON.stringify(shorts,null,2)+'\n');
