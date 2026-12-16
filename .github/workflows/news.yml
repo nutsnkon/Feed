@@ -2,6 +2,8 @@ name: fetch-news
 on:
   schedule: [{ cron: '*/5 * * * *' }]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -15,3 +17,13 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           RSS_FEEDS: ${{ vars.RSS_FEEDS }}
+      - run: node scripts/fetch-news-images.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      - name: Save news images
+        run: |
+          git config user.name "KhaoFeed Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add news-images.json
+          git diff --cached --quiet || (git commit -m "Update news images" && git push)
