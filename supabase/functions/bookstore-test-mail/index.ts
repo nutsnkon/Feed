@@ -12,6 +12,8 @@ Deno.serve(async request => {
     const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!);
     const { data: { user }, error } = await supabase.auth.getUser(jwt);
     if (error || !user) return Response.json({ error: 'Invalid session' }, { status: 401, headers: cors });
+    const adminId = Deno.env.get('BOOKSTORE_TEST_ADMIN_USER_ID');
+    if (!adminId || user.id !== adminId) return Response.json({ error: 'Test access only' }, { status: 403, headers: cors });
     const { email } = await request.json();
     if (typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return Response.json({ error: 'Invalid email' }, { status: 400, headers: cors });
     const clientId = Deno.env.get('GOOGLE_CLIENT_ID'), clientSecret = Deno.env.get('GOOGLE_CLIENT_SECRET'), refreshToken = Deno.env.get('GOOGLE_REFRESH_TOKEN'), sender = Deno.env.get('GMAIL_SENDER');
