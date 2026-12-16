@@ -238,6 +238,7 @@ function App(){
  const [user,setUser]=useStore('user',null),[likes,setLikes]=useStore('likes',{}),[saved,setSaved]=useStore('saved',{}),[comments,setComments]=useStore('comments',{1:[{id:1,uid:'x',name:'ป้าแจ๋ว',badge:'VIP',text:'ขอให้ทุกคนปลอดภัยนะคะ',likes:12}]}),[sups,setSups]=useStore('sups',[{id:1,name:'คุณต้น',amt:99,msg:'เป็นกำลังใจให้ทีมข่าว'}]),[members,setMembers]=useStore('members',{});
  const [posts,setPosts]=useState([]),[trending,setTrending]=useState([]),[shorts,setShorts]=useState([]),[newsImages,setNewsImages]=useState({}),[newsTimes,setNewsTimes]=useState({}),[q,setQ]=useState(''),[cat,setCat]=useState('ทั้งหมด'),[tag,setTag]=useState(''),[open,setOpen]=useState({}),[userMenu,setUserMenu]=useState(false),[draft,setDraft]=useState({}),[modal,setModal]=useState(()=>{const n=NEWS.find(n=>location.hash==='#news-'+n.id);return n?{k:'read',n}:null}),[story,setStory]=useState(null),[msg,setMsg]=useState('');
  useEffect(()=>{document.documentElement.classList.toggle('dark',dark)},[dark]);
+ useEffect(()=>{const sync=e=>{if(e.key==='kf_dark'){try{const v=JSON.parse(e.newValue);if(typeof v==='boolean')setDark(v)}catch{}}};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync)},[]);
  useEffect(()=>{fetch('https://raw.githubusercontent.com/nutsnkon/Feed/main/news-times.json?v='+Date.now()).then(r=>r.ok?r.json():{}).then(setNewsTimes).catch(()=>setNewsTimes({}))},[]);
  useEffect(()=>{fetch('./news-images.json?v='+Date.now()).then(r=>r.ok?r.json():{}).then(setNewsImages).catch(()=>setNewsImages({}))},[]);
  useEffect(()=>{fetch('https://raw.githubusercontent.com/nutsnkon/Feed/main/story-shorts.json?v='+Date.now()).then(r=>r.ok?r.json():[]).then(x=>setShorts(Array.isArray(x)?x:[])).catch(()=>setShorts([]))},[]);
@@ -248,7 +249,7 @@ function App(){
  const limRef=React.useRef(30),[more,setMore]=useState(false),[busy,setBusy]=useState(false);
  const reload=async()=>{ const {data:feedPosts}=await sb.from('feed_posts').select('*').order('created_at',{ascending:false}).limit(30);setPosts(feedPosts||[]);
   const {data:{session}}=await sb.auth.getSession(),u=session?.user;
-  setUser(u?{id:u.id,name:u.user_metadata?.full_name||u.email.split('@')[0]}:null);
+  setUser(u?{id:u.id,name:u.user_metadata?.user_name||u.user_metadata?.preferred_username||u.user_metadata?.full_name||u.email?.split('@')[0]||'สมาชิก'}:null);
   const {data,error}=await sb.from('news').select('*,likes(user_id),comments(*,comment_likes(user_id))').order('created_at',{ascending:false}).limit(limRef.current);
   if(error)return setMsg('โหลดข่าวไม่สำเร็จ');
   setMore(data.length===limRef.current);
