@@ -34,7 +34,7 @@ for(let i=0;i<candidates.length;i+=50){
  const match=duration.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
  if(!match||d.snippet?.liveBroadcastContent!=='none'||!d.status?.embeddable||d.status?.privacyStatus!=='public')continue;
  const seconds=(+match[1]||0)*3600+(+match[2]||0)*60+(+match[3]||0);
- if(seconds<1||seconds>60)continue;
+ if(seconds<1||seconds>30)continue;
  const v=batch.find(x=>x.id===d.id);if(v)short.push({...v,duration_seconds:seconds});
  }
 }
