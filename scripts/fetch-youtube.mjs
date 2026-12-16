@@ -17,5 +17,26 @@ await Promise.all(channels.map(async ([channel,id])=>{
  }catch(e){console.warn(channel,e.message)}
 }));
 if(!videos.length)throw Error('No videos retrieved');
-const unique=[...new Map(videos.map(v=>[v.id,v])).values()].sort((a,b)=>b.view_count-a.view_count||Date.parse(b.published_at)-Date.parse(a.published_at));
+const key=process.env.YOUTUBE_API_KEY;
+if(!key)throw Error('Missing YouTube API key');
+const candidates=[...new Map(videos.map(v=>[v.id,v])).values()];
+const short=[];
+for(let i=0;i<candidates.length;i+=50){
+ const batch=candidates.slice(i,i+50);
+ const url=new URL('https://www.googleapis.com/youtube/v3/videos');
+ url.searchParams.set('part','contentDetails,status,snippet');
+ url.searchParams.set('id',batch.map(v=>v.id).join(','));
+ const response=await fetch(url,{headers:{'x-goog-api-key':key}});
+ if(!response.ok)throw Error('YouTube API rejected request: '+response.status);
+ const details=(await response.json()).items||[];
+ for(const d of details){
+ const duration=d.contentDetails?.duration||'';
+ const match=duration.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+ if(!match||d.snippet?.liveBroadcastContent!=='none'||!d.status?.embeddable||d.status?.privacyStatus!=='public')continue;
+ const seconds=(+match[1]||0)*3600+(+match[2]||0)*60+(+match[3]||0);
+ if(seconds<1||seconds>60)continue;
+ const v=batch.find(x=>x.id===d.id);if(v)short.push({...v,duration_seconds:seconds});
+ }
+}
+const unique=short.sort((a,b)=>b.view_count-a.view_count||Date.parse(b.published_at)-Date.parse(a.published_at));
 await writeFile('trending.json',JSON.stringify(unique,null,2)+'\n');
