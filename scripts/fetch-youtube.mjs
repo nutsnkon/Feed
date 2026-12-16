@@ -32,7 +32,7 @@ try{
  const response=await fetch(url,{headers:{'x-goog-api-key':key}});
  if(!response.ok)throw Error('YouTube API '+response.status);
  for(const d of (await response.json()).items||[]){
- const m=(d.contentDetails?.duration||'').match(/^PT(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+)S)?$/);
+ const m=(d.contentDetails?.duration||'').match(/^PT(?:([0-9]+)H)?(?:([0-9]+)M)?(?:([0-9]+)S)?$/);
  if(!m||d.snippet?.liveBroadcastContent!=='none'||!d.status?.embeddable||d.status?.privacyStatus!=='public')continue;
  const seconds=(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);
  if(seconds<1||seconds>30)continue;
