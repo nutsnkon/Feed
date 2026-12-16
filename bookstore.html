@@ -62,6 +62,7 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
 <dialog id="modal"><div id="content"></div><div class="row"><button class="outline" onclick="modal.close()">ปิด</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const books=[
 ['เริ่มลงทุนอย่างเข้าใจ','การเงิน',129,'#174b87','#248caa','พื้นฐานการวางแผนการเงินสำหรับมือใหม่'],
@@ -85,8 +86,12 @@ function filter(x){category=x;render()}
 function show(html){el('content').innerHTML=html;if(!modal.open)modal.showModal()}
 function detail(i){const b=books[i];show('<span class="tag">'+b[1]+' · PDF</span><h2>'+b[0]+'</h2><p>'+b[5]+'</p><p class="price">฿'+b[2]+'</p><button class="primary" onclick="add('+i+')">เพิ่มลงตะกร้า</button>')}
 function add(i){if(!basket.includes(i))basket.push(i);render();show('<h2>เพิ่มลงตะกร้าแล้ว</h2><p>'+books[i][0]+'</p><button class="primary" onclick="cartView()">ดูตะกร้า</button>')}
-function cartView(){show('<h2>ตะกร้าหนังสือ</h2>'+(basket.map(i=>'<div class="row"><span>'+books[i][0]+'</span><button class="outline" onclick="removeBook('+i+')">นำออก</button></div>').join('')||'<p>ตะกร้ายังว่าง</p>')+'<p class="price">รวม ฿'+basket.reduce((a,i)=>a+books[i][2],0)+'</p>'+(basket.length?'<button class="primary" onclick="demoBuy()">ทดลองสั่งซื้อ</button>':''))}
+function cartView(){show('<h2>ตะกร้าหนังสือ</h2>'+(basket.map(i=>'<div class="row"><span>'+books[i][0]+'</span><button class="outline" onclick="removeBook('+i+')">นำออก</button></div>').join('')||'<p>ตะกร้ายังว่าง</p>')+'<p class="price">รวม ฿'+basket.reduce((a,i)=>a+books[i][2],0)+'</p>'+(basket.length?'<div class="row"><button class="outline" onclick="showPaymentQR()">ดู QR ตามยอดรวม</button><button class="primary" onclick="demoBuy()">ทดลองสั่งซื้อ</button></div>':''))}
 function removeBook(i){basket=basket.filter(x=>x!==i);render();cartView()}
+function qrField(id,value){return id+String(value.length).padStart(2,'0')+value}
+function qrChecksum(input){let crc=0xffff;for(let i=0;i<input.length;i++){crc^=input.charCodeAt(i)<<8;for(let b=0;b<8;b++)crc=crc&0x8000?(crc<<1)^0x1021:crc<<1;crc&=0xffff}return crc.toString(16).toUpperCase().padStart(4,'0')}
+function promptPayPayload(amount){const phone='0066'+'0917319153'.slice(1);const account=qrField('00','A000000677010111')+qrField('01',phone);const body=qrField('00','01')+qrField('01','12')+qrField('29',account)+qrField('53','764')+qrField('54',amount.toFixed(2))+qrField('58','TH')+'6304';return body+qrChecksum(body)}
+function showPaymentQR(){if(!basket.length)return cartView();const amount=basket.reduce((total,i)=>total+books[i][2],0);show('<span class="tag">ตัวอย่าง QR ตามยอดสินค้า</span><h2>ยอด ฿'+amount.toFixed(2)+'</h2><p>PromptPay 091-731-9153<br>กรุงไทย · ชัชวาล มังคละ</p><div id="paymentQr" style="display:flex;justify-content:center;margin:20px auto"></div><p class="note" style="color:#b45309">QR นี้โอนเงินจริงได้ หากสแกนและยืนยันในแอปธนาคาร ขณะนี้ร้านยังไม่ตรวจสลิปหรือส่งหนังสืออัตโนมัติ กรุณาอย่าโอนเพื่อทดลอง</p><button class="outline" onclick="cartView()">กลับตะกร้า</button>');if(typeof QRCode==='undefined'){el('paymentQr').textContent='โหลดภาพ QR ไม่สำเร็จ';return}new QRCode(el('paymentQr'),{text:promptPayPayload(amount),width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}
 function demoBuy(){if(!member)return accountView();orders.unshift({id:orders.length+1,items:[...basket],date:new Date()});owned=[...new Set([...owned,...basket])];basket=[];persist();render();show('<h2>ทดลองสั่งซื้อสำเร็จ</h2><p>ไม่มีการเรียกเก็บเงินจริง</p><div class="row"><button class="outline" onclick="ordersView()">ดูคำสั่งซื้อ</button><button class="primary" onclick="libraryView()">ดูคลังหนังสือ</button></div>')}
 function escapeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function displayName(){const m=profile?.user_metadata||{};return m.user_name||m.preferred_username||m.full_name||m.name||profile?.email?.split('@')[0]||'สมาชิก'}
