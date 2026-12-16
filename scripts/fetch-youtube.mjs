@@ -1,18 +1,21 @@
-import { writeFile } from 'node:fs/promises';
-const { YOUTUBE_API_KEY: KEY } = process.env;
-if (!KEY) throw new Error('Missing YOUTUBE_API_KEY');
-const base='https://www.googleapis.com/youtube/v3';
-const since=new Date(Date.now()-48*60*60*1000).toISOString();
-const search=new URL(base+'/search');
-search.searchParams.set('part','snippet'); search.searchParams.set('type','video'); search.searchParams.set('order','date');
-search.searchParams.set('publishedAfter',since); search.searchParams.set('maxResults','25'); search.searchParams.set('videoDuration','short');
-search.searchParams.set('regionCode','TH'); search.searchParams.set('q','ข่าว ตลก การ์ตูน คลิปสั้น'); search.searchParams.set('key',KEY);
-const apiHeaders={'referer':'https://nutsnkon.github.io/Feed/','x-origin':'https://nutsnkon.github.io'};
-const sr=await fetch(search,{headers:apiHeaders}); if(!sr.ok) throw new Error('YouTube search '+sr.status+' '+await sr.text());
-const ids=(await sr.json()).items?.map(x=>x.id?.videoId).filter(Boolean)||[];
-if(!ids.length){await writeFile('trending.json','[]');process.exit(0)}
-const details=new URL(base+'/videos'); details.searchParams.set('part','snippet,statistics'); details.searchParams.set('id',ids.join(',')); details.searchParams.set('key',KEY);
-const dr=await fetch(details,{headers:apiHeaders}); if(!dr.ok) throw new Error('YouTube videos '+dr.status+' '+await dr.text());
-const now=Date.now(); const items=(await dr.json()).items||[];
-const out=items.map(v=>{const published=new Date(v.snippet.publishedAt);const age=Math.max(1,(now-published.getTime())/3600000);const views=Number(v.statistics?.viewCount||0);return {id:v.id,title:v.snippet.title,channel:v.snippet.channelTitle,thumbnail:v.snippet.thumbnails?.medium?.url||v.snippet.thumbnails?.default?.url,published_at:v.snippet.publishedAt,view_count:views,views_per_hour:Math.round(views/age),url:'https://www.youtube.com/watch?v='+v.id}}).sort((a,b)=>b.views_per_hour-a.views_per_hour).slice(0,12);
-await Bun.write('trending.json',JSON.stringify(out,null,2)+'\n'); console.log('เขียนคลิปกำลังมาแรง',out.length);
+import {writeFile} from 'node:fs/promises';
+const channels=[['Thai PBS','UC5TOFhyb_LxL2VG_Zenhpzw'],['TNN','UCqUBA96OsqMgSFvTwLXY9yw'],['ไทยรัฐ','UCrFDdD-EE05N7gjwZho2wqw'],['MCOT','UC3SaG2jCoWuI50eC41OJ53Q'],['อมรินทร์','UCzMoibQRslh_1bTuW0YXc6A'],['PPTV','UC7FCQJFK1sfwD_uobB45Xng'],['BBC News ไทย','UCuO3Kt58tnucNMQVDaKDjWw'],['ครอบครัวข่าว 3','UCirZPTc9IoKM_DsA9aKbc4g']];
+const decode=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n));
+const videos=[];
+await Promise.all(channels.map(async ([channel,id])=>{
+ try{
+ const r=await fetch('https://www.youtube.com/feeds/videos.xml?channel_id='+id,{signal:AbortSignal.timeout(15000)});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const xml=await r.text();
+ for(const entry of xml.match(/<entry>[\s\S]*?<\/entry>/g)||[]){
+ const tag=t=>decode(entry.match(new RegExp('<'+t+'>([\\s\\S]*?)</'+t+'>'))?.[1]||'');
+ const video=tag('yt:videoId'),title=tag('title'),published=tag('published');
+ const views=Number(entry.match(/<media:statistics views="(\d+)"/)?.[1]||0);
+ if(!/^[\w-]{11}$/.test(video)||!title)continue;
+ videos.push({id:video,title,channel,published_at:published,view_count:views,thumbnail:'https://i.ytimg.com/vi/'+video+'/hqdefault.jpg',url:'https://www.youtube.com/watch?v='+video});
+ }
+ }catch(e){console.warn(channel,e.message)}
+}));
+if(!videos.length)throw Error('No videos retrieved');
+const unique=[...new Map(videos.map(v=>[v.id,v])).values()].sort((a,b)=>b.view_count-a.view_count||Date.parse(b.published_at)-Date.parse(a.published_at));
+await writeFile('trending.json',JSON.stringify(unique,null,2)+'\n');
