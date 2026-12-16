@@ -28,10 +28,28 @@ nav{min-height:72px;gap:10px}
 dialog .row:has(>button[onclick="modal.close()"]){justify-content:flex-end}
 @media(max-width:760px){nav{min-height:0;flex-wrap:wrap;gap:8px}.brand{flex:1}.navlink{font-size:12px}.spacer{display:none}}
 @media(max-width:520px){nav .brand{width:auto;flex:1}nav .navlink{display:none}nav #library{display:none}nav button{font-size:13px;padding:9px 10px}nav #cart{background:white;color:#2455d6;border:1px solid #d8e0ed}}
+
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#0b1220;color:#e2e8f0}
+html[data-theme="dark"] header,html[data-theme="dark"] .book,html[data-theme="dark"] dialog{background:#111c2e;color:#e2e8f0;border-color:#334155}
+html[data-theme="dark"] .outline,html[data-theme="dark"] .pill,html[data-theme="dark"] .search,html[data-theme="dark"] .field input{background:#17243a;color:#e2e8f0;border-color:#384960}
+html[data-theme="dark"] .pill.active{background:#2455d6;color:white}
+html[data-theme="dark"] .muted,html[data-theme="dark"] .note,html[data-theme="dark"] .auth-intro,html[data-theme="dark"] .brand small{color:#a8b7cd}
+html[data-theme="dark"] .navlink,html[data-theme="dark"] .tag,html[data-theme="dark"] .brand{color:#9dbbff}
+html[data-theme="dark"] .auth-tabs,html[data-theme="dark"] .profile-head{background:#1c2a42}
+html[data-theme="dark"] .auth-tabs .selected{background:#314465;color:#c8d9ff}
+html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{background:#243653}
+.profile-head{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:#edf2fa;margin:8px 0 14px}
+.avatar{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#2455d6;color:white;font-weight:700;font-size:22px}
+.profile-name{overflow-wrap:anywhere;font-size:20px;font-weight:700}
+.menu-item{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #8899bb35;background:transparent;color:inherit;padding:13px 6px}
+.menu-item small{display:block;color:#718199;font-size:12px}
+.menu-item.danger{color:#e05252}
+#themeToggle{min-width:40px} #account{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
-<header><nav aria-label="เมนูร้านหนังสือ"><a class="brand" href="./bookstore.html"><span class="brandmark" aria-hidden="true">K</span><span>KhaoFeed Books<small>ร้านหนังสือดิจิทัล</small></span></a><span class="spacer"></span><a class="navlink" href="./">ฟีดข่าว</a><button class="outline" id="library">คลังของฉัน</button><button class="primary" id="account">เข้าสู่ระบบ</button><button class="outline" id="cart">ตะกร้า <span id="count">0</span></button></nav></header>
+<header><nav aria-label="เมนูร้านหนังสือ"><a class="brand" href="./bookstore.html"><span class="brandmark" aria-hidden="true">K</span><span>KhaoFeed Books<small>ร้านหนังสือดิจิทัล</small></span></a><span class="spacer"></span><a class="navlink" href="./">ฟีดข่าว</a><button class="outline" id="library">คลังของฉัน</button><button class="outline" id="themeToggle" aria-label="เปลี่ยนโหมดสี" title="เปลี่ยนโหมดสี">◐</button><button class="primary" id="account">เข้าสู่ระบบ</button><button class="outline" id="cart">ตะกร้า <span id="count">0</span></button></nav></header>
 <main>
 <section class="hero"><div><div class="eyebrow">DIGITAL BOOKSTORE</div><h1>ร้านหนังสือออนไลน์</h1><p>เลือกอ่านหนังสือ PDF ที่เหมาะกับคุณ</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">เลือกดูหนังสือ ↓</button></div><div class="stack" aria-hidden="true"><div class="mini">✦</div><div class="mini">◈</div></div></section>
 <section id="catalog"><div class="section"><div><div class="tag">BOOK CATALOG</div><h2>หนังสือแนะนำ</h2></div><input class="search" id="search" placeholder="ค้นหาชื่อหนังสือ"></div>
@@ -50,7 +68,7 @@ const books=[
 ['เขียนให้คนอยากอ่าน','พัฒนาตัวเอง',89,'#13675e','#26958b','ฝึกเรียบเรียงเรื่องราวให้กระชับและชัดเจน']
 ];
 const sb=supabase.createClient(window.CFG.url,window.CFG.key);
-let category='ทั้งหมด',basket=[],owned=[],member=false,orders=[],uid=null;
+let category='ทั้งหมด',basket=[],owned=[],member=false,orders=[],uid=null,profile=null;
 function persist(){if(!uid)return;try{localStorage.setItem('kf_book_demo_'+uid,JSON.stringify({owned,orders}))}catch{}}
 function loadDemo(id){uid=id;member=!!id;owned=[];orders=[];if(id)try{const s=JSON.parse(localStorage.getItem('kf_book_demo_'+id)||'{}');owned=s.owned||[];orders=(s.orders||[]).map(o=>({...o,date:new Date(o.date)}))}catch{}}
 const el=id=>document.getElementById(id),modal=el('modal');
@@ -67,25 +85,37 @@ function add(i){if(!basket.includes(i))basket.push(i);render();show('<h2>เพ�
 function cartView(){show('<h2>ตะกร้าหนังสือ</h2>'+(basket.map(i=>'<div class="row"><span>'+books[i][0]+'</span><button class="outline" onclick="removeBook('+i+')">นำออก</button></div>').join('')||'<p>ตะกร้ายังว่าง</p>')+'<p class="price">รวม ฿'+basket.reduce((a,i)=>a+books[i][2],0)+'</p>'+(basket.length?'<button class="primary" onclick="demoBuy()">ทดลองสั่งซื้อ</button>':''))}
 function removeBook(i){basket=basket.filter(x=>x!==i);render();cartView()}
 function demoBuy(){if(!member)return accountView();orders.unshift({id:orders.length+1,items:[...basket],date:new Date()});owned=[...new Set([...owned,...basket])];basket=[];persist();render();show('<h2>ทดลองสั่งซื้อสำเร็จ</h2><p>ไม่มีการเรียกเก็บเงินจริง</p><div class="row"><button class="outline" onclick="ordersView()">ดูคำสั่งซื้อ</button><button class="primary" onclick="libraryView()">ดูคลังหนังสือ</button></div>')}
-function accountView(){if(member){show('<span class="tag">KHAOFEED ACCOUNT</span><h2>บัญชีของฉัน</h2><p class="auth-intro">จัดการหนังสือและคำสั่งซื้อด้วยบัญชี KhaoFeed</p><div class="row"><button class="outline" onclick="ordersView()">คำสั่งซื้อ</button><button class="outline" onclick="libraryView()">คลังหนังสือ</button></div><button class="outline" style="margin-top:12px" onclick="signOut()">ออกจากระบบ</button>');return}
+function escapeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function displayName(){const m=profile?.user_metadata||{};return m.user_name||m.preferred_username||m.full_name||m.name||profile?.email?.split('@')[0]||'สมาชิก'}
+function accountView(){if(member){
+ const name=escapeText(displayName()),email=escapeText(profile?.email||'');
+ show('<span class="tag">KHAOFEED ACCOUNT</span><div class="profile-head"><div class="avatar" id="profileInitial"></div><div><div class="profile-name">'+name+'</div><div class="muted" style="font-size:13px;overflow-wrap:anywhere">'+email+'</div></div></div><h2 style="font-size:18px">เมนูบัญชี</h2><button class="menu-item" onclick="editProfile()"><span>แก้ไขโปรไฟล์<small>เปลี่ยนชื่อที่แสดง</small></span><span>›</span></button><button class="menu-item" onclick="ordersView()"><span>คำสั่งซื้อของฉัน<small>ติดตามสถานะและดูประวัติ</small></span><span>›</span></button><button class="menu-item" onclick="libraryView()"><span>คลังหนังสือ<small>ดูหนังสือที่ได้รับ</small></span><span>›</span></button><button class="menu-item" onclick="toggleTheme()"><span>โหมดสี<small id="themeLabel"></small></span><span>◐</span></button><button class="menu-item danger" onclick="signOut()">ออกจากระบบ</button>');
+ el('profileInitial').textContent=Array.from(displayName())[0]||'K';el('themeLabel').textContent=isDark()?'มืด':'สว่าง';return}
  authView(false);
+}
+function editProfile(){show('<span class="tag">KHAOFEED ACCOUNT</span><h2>แก้ไขโปรไฟล์</h2><form id="profileForm"><label class="field">ชื่อที่แสดง<input id="profileName" required maxlength="60"></label><button class="primary" type="submit">บันทึกชื่อ</button><p id="profileStatus" role="status"></p></form><button class="outline" onclick="accountView()">กลับเมนูบัญชี</button>');
+ el('profileName').value=displayName();el('profileForm').onsubmit=async e=>{e.preventDefault();const name=el('profileName').value.trim();if(!name)return;el('profileStatus').textContent='กำลังบันทึก…';const {data,error}=await sb.auth.updateUser({data:{full_name:name,user_name:name}});if(error){el('profileStatus').textContent=error.message;return}profile=data.user;refreshAccount();accountView()};
 }
 function authView(signup){
  show('<span class="tag">KHAOFEED ACCOUNT</span><h2>'+(signup?'สมัครสมาชิก':'เข้าสู่ระบบ')+'</h2><p class="auth-intro">ใช้บัญชี KhaoFeed เดียวกับฟีดข่าว เพื่อดูคำสั่งซื้อและคลังหนังสือของคุณ</p><div class="auth-tabs"><button type="button" class="'+(!signup?'selected':'')+'" onclick="authView(false)">เข้าสู่ระบบ</button><button type="button" class="'+(signup?'selected':'')+'" onclick="authView(true)">สมัครสมาชิก</button></div><form id="authForm"><label class="field">อีเมล<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label class="field">รหัสผ่าน<input id="password" type="password" required minlength="6" autocomplete="'+(signup?'new-password':'current-password')+'" placeholder="อย่างน้อย 6 ตัวอักษร"></label><button class="primary" style="width:100%" type="submit">'+(signup?'สร้างบัญชี KhaoFeed':'เข้าสู่ระบบ')+'</button><p id="authMessage" role="status"></p></form>');
  el('authForm').onsubmit=e=>{e.preventDefault();authSubmit(signup)};
 }
-async function authSubmit(signup){const email=el('email').value,password=el('password').value;el('authMessage').textContent='กำลังดำเนินการ…';try{const {data,error}=signup?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email,password});if(error)throw error;if(data.session){loadDemo(data.session.user.id);refreshAccount();accountView()}else el('authMessage').textContent='โปรดตรวจอีเมลเพื่อยืนยันบัญชี'}catch(e){el('authMessage').textContent=e.message}}
-function refreshAccount(){el('account').textContent=member?'บัญชีของฉัน':'เข้าสู่ระบบ';render()}
-async function signOut(){const {error}=await sb.auth.signOut();if(error){show('<p>ออกจากระบบไม่สำเร็จ</p>');return}loadDemo(null);refreshAccount();accountView()}
+async function authSubmit(signup){const email=el('email').value,password=el('password').value;el('authMessage').textContent='กำลังดำเนินการ…';try{const {data,error}=signup?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email,password});if(error)throw error;if(data.session){profile=data.session.user;loadDemo(profile.id);refreshAccount();accountView()}else el('authMessage').textContent='โปรดตรวจอีเมลเพื่อยืนยันบัญชี'}catch(e){el('authMessage').textContent=e.message}}
+function refreshAccount(){el('account').textContent=member?displayName()+' ▾':'เข้าสู่ระบบ';render()}
+async function signOut(){const {error}=await sb.auth.signOut();if(error){show('<p>ออกจากระบบไม่สำเร็จ</p>');return}profile=null;loadDemo(null);refreshAccount();accountView()}
 function ordersView(){if(!member)return accountView();show('<h2>คำสั่งซื้อของฉัน</h2>'+(orders.map(o=>'<div style="border:1px solid #d8e0ed;border-radius:12px;padding:12px;margin-top:12px"><b>คำสั่งซื้อ #'+o.id+'</b><p>'+o.date.toLocaleString('th-TH')+'</p>'+o.items.map(i=>'<p>'+books[i][0]+'</p>').join('')+'<span class="tag">ชำระเงินจำลองสำเร็จ · พร้อมอ่าน</span></div>').join('')||'<p>ยังไม่มีคำสั่งซื้อ</p>'))}
 function libraryView(){show('<h2>คลังหนังสือของฉัน</h2>'+(owned.map(i=>'<p>'+books[i][0]+' · PDF ตัวอย่าง</p>').join('')||'<p>ยังไม่มีหนังสือในคลัง</p>'))}
 function orderDetail(id){const o=orders.find(x=>x.id===id);if(!o)return;show('<span class="tag">ORDER TRACKING</span><h2>ติดตามคำสั่งซื้อ #'+id+'</h2><p class="muted">'+o.date.toLocaleString('th-TH')+'</p><div style="border-left:3px solid #248caa;padding-left:14px"><p>✓ รับคำสั่งซื้อแล้ว</p><p>✓ ยืนยันการชำระเงินจำลอง</p><p>✓ เพิ่มหนังสือเข้าคลังแล้ว</p></div>'+o.items.map(i=>'<p>'+books[i][0]+'</p>').join('')+'<button class="outline" onclick="emailPreview('+id+')">ดูตัวอย่างอีเมลยืนยัน</button>')}
 function emailPreview(id){const o=orders.find(x=>x.id===id);if(!o)return;show('<span class="tag">ตัวอย่างอีเมล · ยังไม่ส่งจริง</span><h2>ยืนยันคำสั่งซื้อ #'+id+'</h2><div style="background:#f5f7fb;border-radius:12px;padding:14px"><p>สวัสดีสมาชิก</p><p>คำสั่งซื้อของคุณสำเร็จแล้ว</p>'+o.items.map(i=>'<p>• '+books[i][0]+'</p>').join('')+'<p>เปิดคลังหนังสือเพื่ออ่าน PDF ได้เลย</p><p>ทีม KhaoFeed Books</p></div><button class="outline" onclick="orderDetail('+id+')">กลับไปติดตามคำสั่งซื้อ</button>')}
 const originalOrdersView=ordersView;
 ordersView=function(){if(!member)return accountView();show('<h2>คำสั่งซื้อของฉัน</h2>'+(orders.map(o=>'<div style="border:1px solid #d8e0ed;border-radius:12px;padding:12px;margin-top:12px"><b>คำสั่งซื้อ #'+o.id+'</b><p>'+o.date.toLocaleString('th-TH')+'</p><span class="tag">พร้อมอ่าน</span><div class="row"><button class="outline" onclick="orderDetail('+o.id+')">ติดตามคำสั่งซื้อ</button></div></div>').join('')||'<p>ยังไม่มีคำสั่งซื้อ</p>'))};
+function isDark(){return document.documentElement.dataset.theme==='dark'}
+function applyTheme(){let dark;try{dark=JSON.parse(localStorage.getItem('kf_dark'))}catch{}if(typeof dark!=='boolean')dark=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';el('themeToggle').textContent=dark?'☀':'☾';el('themeToggle').title=dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด';if(el('themeLabel'))el('themeLabel').textContent=dark?'มืด':'สว่าง'}
+function toggleTheme(){localStorage.setItem('kf_dark',JSON.stringify(!isDark()));applyTheme()}
+applyTheme();el('themeToggle').onclick=toggleTheme;window.addEventListener('storage',e=>{if(e.key==='kf_dark')applyTheme()});
 el('cart').onclick=cartView;el('library').onclick=()=>member?libraryView():accountView();el('account').onclick=accountView;el('search').oninput=render;render();
-sb.auth.getSession().then(({data})=>{loadDemo(data.session?.user?.id||null);refreshAccount()}).catch(()=>{});
-sb.auth.onAuthStateChange((_event,session)=>{if((session?.user?.id||null)!==uid){loadDemo(session?.user?.id||null);refreshAccount()}});
+sb.auth.getSession().then(({data})=>{profile=data.session?.user||null;loadDemo(profile?.id||null);refreshAccount()}).catch(()=>{});
+sb.auth.onAuthStateChange((_event,session)=>{profile=session?.user||null;if((profile?.id||null)!==uid)loadDemo(profile?.id||null);refreshAccount()});
 
 </script>
 </body>
