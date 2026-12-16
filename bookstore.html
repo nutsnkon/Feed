@@ -46,15 +46,18 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
 .menu-item small{display:block;color:#718199;font-size:12px}
 .menu-item.danger{color:#e05252}
 #themeToggle{min-width:40px} #account{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.demo-cart{display:inline-flex;align-items:center;gap:6px;max-width:100%;flex:0 0 auto}
+.demo-badge{white-space:nowrap;background:#fff1c2;color:#603c00;border:1px solid #c49232;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700;line-height:1.3}
 </style>
 </head>
 <body>
-<header><nav aria-label="เมนูร้านหนังสือ"><a class="brand" href="./bookstore.html"><span class="brandmark" aria-hidden="true">K</span><span>KhaoFeed Books<small>ร้านหนังสือดิจิทัล</small></span></a><span class="spacer"></span><a class="navlink" href="./">ฟีดข่าว</a><button class="outline" id="library">คลังของฉัน</button><button class="outline" id="themeToggle" aria-label="เปลี่ยนโหมดสี" title="เปลี่ยนโหมดสี">◐</button><button class="primary" id="account">เข้าสู่ระบบ</button><button class="outline" id="cart">ตะกร้า <span id="count">0</span></button></nav></header>
+<header><nav aria-label="เมนูร้านหนังสือ"><a class="brand" href="./bookstore.html"><span class="brandmark" aria-hidden="true">K</span><span>KhaoFeed Books<small>ร้านหนังสือดิจิทัล</small></span></a><span class="spacer"></span><a class="navlink" href="./">ฟีดข่าว</a><button class="outline" id="library">คลังของฉัน</button><button class="outline" id="themeToggle" aria-label="เปลี่ยนโหมดสี" title="เปลี่ยนโหมดสี">◐</button><button class="primary" id="account">เข้าสู่ระบบ</button><span class="demo-cart"><span class="demo-badge" id="demo-status">ทดลองเท่านั้น</span><button class="outline" id="cart" aria-describedby="demo-status demo-note">ตะกร้า <span id="count">0</span></button></span></nav></header>
 <main>
 <section class="hero"><div><div class="eyebrow">DIGITAL BOOKSTORE</div><h1>ร้านหนังสือออนไลน์</h1><p>เลือกอ่านหนังสือ PDF ที่เหมาะกับคุณ</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">เลือกดูหนังสือ ↓</button></div><div class="stack" aria-hidden="true"><div class="mini">✦</div><div class="mini">◈</div></div></section>
 <section id="catalog"><div class="section"><div><div class="tag">BOOK CATALOG</div><h2>หนังสือแนะนำ</h2></div><input class="search" id="search" placeholder="ค้นหาชื่อหนังสือ"></div>
 <div class="filters" id="filters"></div><div class="grid" id="books"></div></section>
-<p class="note">หน้าตัวอย่าง • หนังสือและราคาเป็นข้อมูลสมมติ • ยังไม่มีการรับชำระเงินจริง</p>
+<p class="note" id="demo-note">หน้าตัวอย่าง • หนังสือและราคาเป็นข้อมูลสมมติ • ยังไม่มีการรับชำระเงินจริง</p>
 </main>
 <dialog id="modal"><div id="content"></div><div class="row"><button class="outline" onclick="modal.close()">ปิด</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
