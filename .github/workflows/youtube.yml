@@ -2,6 +2,8 @@ name: fetch-youtube-trending
 on:
   schedule: [{ cron: '*/30 * * * *' }]
   workflow_dispatch:
+  push:
+    paths: ['scripts/fetch-youtube.mjs', '.github/workflows/youtube.yml']
 permissions:
   contents: write
 jobs:
