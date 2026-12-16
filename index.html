@@ -86,7 +86,7 @@ function Game({close,toast}){
 const CHANNELS=[['Thai PBS','UC5TOFhyb_LxL2VG_Zenhpzw','ข่าวทั่วไป'],['TNN','UCqUBA96OsqMgSFvTwLXY9yw','เศรษฐกิจ'],['ไทยรัฐ','UCrFDdD-EE05N7gjwZho2wqw','ข่าวด่วน'],['อสมท','UC3SaG2jCoWuI50eC41OJ53Q','บันเทิง'],['อมรินทร์','UCzMoibQRslh_1bTuW0YXc6A','ไลฟ์สไตล์'],['PPTV','UC7FCQJFK1sfwD_uobB45Xng','กีฬา'],['BBC News ไทย','UCuO3Kt58tnucNMQVDaKDjWw','ไอที'],['ครอบครัวข่าว 3','UCirZPTc9IoKM_DsA9aKbc4g','ข่าวทั่วไป']];
 
 // สลับทีละช่อง: คลิปใหม่สุดของทุกช่อง แล้วคลิปถัดไปของทุกช่อง
-const clip=n=>({listType:'playlist',list:'UUSH'+CHANNELS[n%CHANNELS.length][1].slice(2),index:Math.floor(n/CHANNELS.length)});
+const clip=n=>({listType:'playlist',list:'UU'+CHANNELS[n%CHANNELS.length][1].slice(2),index:Math.floor(n/CHANNELS.length)});
 
 function FunClips(){
  const [kind,setKind]=useState('คลิปตลก');
@@ -108,10 +108,10 @@ function Clips(){
  const next=()=>{if(on.current&&Date.now()-last.current>1500)go(turn.current+1)};
  useEffect(()=>{
   const make=()=>{const el=document.createElement('div');box.current.appendChild(el);
-   player.current=new YT.Player(el,{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0},events:{
+   player.current=new YT.Player(el,{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
     onReady:e=>{turn.current=n; e.target.cuePlaylist(clip(turn.current)); try{localStorage.setItem('kf_clip_index',String(turn.current+1))}catch{}; setReady(true)},
     onStateChange:e=>{if(e.data===0)next()},
-    onError:()=>setTimeout(next,1600)}})};
+    onError:()=>{if(on.current)setTimeout(()=>go(turn.current+1),1600)}}})};
   if(window.YT?.Player)make();else{window.onYouTubeIframeAPIReady=make;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.body.appendChild(t)}
   return()=>player.current?.destroy()},[]);
  const start=()=>{on.current=true;setStarted(true);const p=player.current;p.unMute();p.setVolume(100);p.playVideo()};
