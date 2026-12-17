@@ -99,6 +99,15 @@ async function downloadFreeBook(id,button,status){
  const timer=new AbortController(), stop=setTimeout(()=>timer.abort(),14000);
  try {
   const origin=new URL(window.CFG.url).origin;
+  const {data:driveUrl,error:driveError}=await sb.rpc('kf_bookstore_free_drive',{target_id:id}).abortSignal(timer.signal);
+  if(driveError)throw driveError;
+  if(driveUrl){
+   const allowed=/^https:\/\/drive[.]google[.]com\/file\/d\/[A-Za-z0-9_-]{10,150}\/view(?:[?]resourcekey=[A-Za-z0-9_-]{1,180})?$/;
+   if(typeof driveUrl!=='string'||!allowed.test(driveUrl))throw Error('Invalid Drive link');
+   window.location.assign(driveUrl);
+   status.textContent='กำลังเปิด PDF ใน Google Drive…';
+   return;
+  }
   const endpoint=new URL('/functions/v1/bookstore-free-pdf',origin);
   endpoint.searchParams.set('id',id);
   const response=await fetch(endpoint,{headers:{apikey:window.CFG.key},signal:timer.signal,cache:'no-store'});
