@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KhaoFeed Bookstore — ตัวอย่างหน้าร้าน</title>
+<title>KhaoFeed Books · หน้าร้านย้ายแล้ว</title>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#18243a;font-family:Anuphan,system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}header{background:white;border-bottom:1px solid #e0e6f0;position:sticky;top:0;z-index:2}nav,main{max-width:1120px;margin:auto;padding:16px 24px}nav{display:flex;align-items:center;gap:14px}.brand{font-size:22px;font-weight:700;color:#2455d6}.muted{color:#62718a}.spacer{flex:1}.outline,.pill{border:1px solid #d8e0ed;background:white;border-radius:12px;padding:9px 15px;color:#253553}.primary{border:0;background:#2455d6;color:white;border-radius:12px;padding:11px 18px;font-weight:700}.hero{margin:16px 0 28px;border-radius:24px;background:linear-gradient(115deg,#142d69,#2857d1 65%,#6a52c9);color:white;min-height:240px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;padding:32px;gap:20px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(29px,5vw,48px);margin:8px 0;line-height:1.2}.hero p{opacity:.88;margin:8px 0 18px}.hero .primary{background:white;color:#214bbb}.stack{display:flex;align-items:center;padding:10px 14px}.mini,.cover{color:white;box-shadow:0 9px 18px #18243a30;position:relative;overflow:hidden}.mini{width:94px;height:136px;border-radius:5px 10px 10px 5px;transform:rotate(-9deg);background:linear-gradient(140deg,#ecb86a,#b66237);display:grid;place-items:center;font-size:34px}.mini+ .mini{margin-left:-24px;transform:rotate(10deg);background:linear-gradient(140deg,#62d7cd,#147a9b)}.section{display:flex;align-items:center;justify-content:space-between;gap:12px}h2{margin:0;font-size:25px}.search{width:100%;max-width:260px;border:1px solid #d8e0ed;border-radius:12px;padding:10px 13px;background:white}.filters{display:flex;gap:8px;overflow:auto;margin:18px 0 22px}.pill{border-radius:30px;white-space:nowrap}.pill.active{background:#2455d6;color:white;border-color:#2455d6}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.book{background:white;border:1px solid #e0e6f0;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}.cover{height:220px;border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,var(--a),var(--b))}.cover:after{content:'';position:absolute;width:130px;height:130px;border:20px solid #ffffff23;border-radius:50%;right:-45px;bottom:12px}.cover strong{font-size:22px;line-height:1.25;z-index:1}.cover small{letter-spacing:2px;font-size:10px}.tag{font-size:12px;color:#2455d6;font-weight:700}.book h3{margin:0;font-size:17px}.price{font-weight:700;font-size:21px}.book .outline{margin-top:auto}.note{margin:25px 0;color:#62718a;font-size:13px}dialog{border:0;border-radius:20px;max-width:min(440px,92vw);width:100%;padding:24px;color:#18243a;box-shadow:0 12px 60px #18243a45}dialog::backdrop{background:#18243a75}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}.empty{padding:20px 0;color:#62718a}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stack{display:none}nav,main{padding:12px}.hero{padding:24px;min-height:190px}.section{align-items:start;flex-direction:column}.search{max-width:none}.cover{height:180px;padding:12px}.cover strong{font-size:18px}.brand{font-size:18px}}
@@ -58,205 +58,46 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
 #sale-modal input{max-width:100%}#sale-qr{display:table;margin:1rem auto;background:white;padding:16px;border-radius:12px}
 .sale-history{margin:0 0 1rem}.sale-history #sale-resume:not(:empty){margin-top:.5rem}.sale-history-card{border:1px solid #8899bb55;border-radius:12px;padding:12px;margin-top:12px}.sale-history-card p{margin:.35rem 0}.sale-reference{overflow-wrap:anywhere}.sale-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
-<script defer src="./bookstore-checkout.js?v=2"></script>
-<script defer src="./bookstore-login.js?v=1"></script>
+
+
+<meta name="robots" content="noindex, follow">
+<script defer src="./bookstore-legacy.js?v=1"></script>
 </head>
 <body>
-<header><nav aria-label="เมนูร้านหนังสือ"><a class="brand" href="./bookstore.html"><span class="brandmark" aria-hidden="true">K</span><span>KhaoFeed Books<small>ร้านหนังสือดิจิทัล</small></span></a><span class="spacer"></span><a class="navlink" href="./">ฟีดข่าว</a><button class="outline" id="library" hidden>คลังของฉัน</button><button class="outline" id="themeToggle" aria-label="เปลี่ยนโหมดสี" title="เปลี่ยนโหมดสี">◐</button><button class="primary" id="account">เข้าสู่ระบบ</button><span class="demo-cart" hidden><span class="demo-badge" id="demo-status">ทดลองเท่านั้น</span><button class="outline" id="cart" aria-describedby="demo-status demo-note">ตะกร้า <span id="count">0</span></button></span></nav></header>
+<header><nav aria-label="เมนูร้านหนังสือ"><a class="brand" href="https://khaofeed-books.pages.dev/bookstore">KhaoFeed Books</a><span class="spacer"></span><a href="./">ฟีดข่าว</a></nav></header>
 <main>
-<section class="hero"><div><div class="eyebrow">DIGITAL BOOKSTORE</div><h1>ร้านหนังสือออนไลน์</h1><p>เลือกอ่านหนังสือ PDF ที่เหมาะกับคุณ</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">เลือกดูหนังสือ ↓</button></div><div class="stack" aria-hidden="true"><div class="mini">✦</div><div class="mini">◈</div></div></section>
-<section id="catalog"><div class="section"><div><div class="tag">BOOK CATALOG</div><h2>หนังสือที่เผยแพร่</h2></div><input class="search" id="search" placeholder="ค้นหาชื่อหนังสือ"></div>
-<p class="note live-catalog-note" id="catalogStatus" role="status">กำลังโหลดรายการหนังสือ…</p><div class="grid" id="books"></div></section>
-<section class="sale-history" aria-label="คำสั่งซื้อ">
-  <div class="row"><button class="outline" id="sale-history-button" type="button">คำสั่งซื้อของฉัน</button></div>
-  <div class="row" id="sale-resume" aria-label="กลับไปแนบสลิป"></div>
-</section>
-<p class="note" id="demo-note">เล่มฟรีรับ PDF ได้ทันที · เล่มมีราคาชำระผ่านพร้อมเพย์เมื่อร้านเปิดรับคำสั่งซื้อ</p>
-</main>
+<section class="hero"><div><div class="eyebrow">KHAOFEED BOOKS</div><h1>หน้าร้านย้ายแล้ว</h1><p>สั่งซื้อใหม่และดูหนังสือทั้งหมดที่หน้าร้านใหม่</p><a class="primary" href="https://khaofeed-books.pages.dev/bookstore">ไปหน้าร้านใหม่ →</a></div></section>
+<section aria-label="รายการเดิม">
+<h2>จ่ายเงินจากหน้าร้านเดิมแล้ว?</h2>
+<p>ไม่ต้องโอนซ้ำ เปิดในเบราว์เซอร์เดิมแล้วเลือกออเดอร์ด้านล่างเพื่อแนบสลิป ส่วนลิงก์ดาวน์โหลดที่ได้รับทางอีเมลยังใช้ได้จนหมดอายุ</p>
+<div class="row" id="sale-resume"></div><button class="outline" id="sale-history-button" type="button">คำสั่งซื้อของฉัน</button>
+<p class="note">ถ้าไม่พบรายการ ให้เข้าสู่ระบบที่หน้าร้านใหม่ด้วยอีเมลเดียวกับที่ใช้สั่งซื้อ แล้วเปิดคำสั่งซื้อของฉัน</p>
+</section></main>
 <dialog id="sale-modal" aria-labelledby="sale-title">
-<div class="row"><strong>สั่งซื้อหนังสือ PDF</strong><button id="sale-close" type="button" class="outline">ปิด</button></div>
+<div class="row"><strong>แนบสลิปคำสั่งซื้อเดิม</strong><button id="sale-close" type="button" class="outline">ปิด</button></div>
 <h2 id="sale-title"></h2>
-<form id="sale-email-form">
- <p>ยอดชำระ <strong id="sale-preview-total"></strong></p>
- <label class="field">Gmail หรืออีเมลรับหนังสือ <input id="sale-email" type="email" maxlength="254" autocomplete="email" required placeholder="you@gmail.com"></label>
- <div class="sale-trap" aria-hidden="true"><input id="sale-name" tabindex="-1" autocomplete="off"></div>
- <p class="note">ร้านใช้อีเมลและสลิปเพื่อยืนยันคำสั่งซื้อและส่งหนังสือเท่านั้น ไม่ต้องกรอกข้อมูลบัตรหรือรหัสธนาคาร</p>
- <button type="submit" class="primary">แสดง QR ชำระเงิน</button>
-</form>
+<div id="sale-email-form" hidden><input id="sale-email" disabled><input id="sale-name" disabled></div>
 <div id="sale-slip-step" hidden>
  <p>ยอดชำระ <strong id="sale-total"></strong></p>
  <p id="sale-payment-tip" class="note"></p>
- <div id="sale-qr-pay">
-  <div id="sale-qr" aria-label="QR พร้อมเพย์สำหรับยอดนี้"></div>
-  <p>ตรวจยอดและชื่อบัญชี <strong>ชัชวาล มังคละ</strong> ให้ตรงก่อนยืนยัน</p>
-  <button id="sale-save-qr" type="button" class="outline">บันทึกรูป QR</button>
- </div>
- <form id="sale-slip-form">
+ <div id="sale-qr-pay" hidden></div>
+<form id="sale-slip-form">
   <label class="field">แนบสลิปที่โอนสำเร็จแล้ว <input id="sale-image" type="file" accept="image/jpeg,image/png" required></label>
   <p class="note">JPG หรือ PNG ไม่เกิน 3 MB ร้านจะตรวจยอดก่อนส่ง PDF เข้าอีเมล</p>
   <button type="submit" class="primary">ส่งสลิปให้ร้านตรวจ</button>
  </form>
- <button type="button" class="outline" id="sale-new" hidden>สร้างรายการใหม่ (ยังไม่ได้โอน)</button>
+ 
  <p class="note sale-reference">เลขคำสั่งซื้อ <span id="sale-ref"></span></p>
 </div>
 <p id="sale-storage-warning" class="note" hidden>เบราว์เซอร์นี้บันทึกรายการไม่ได้ ให้เปิดแท็บนี้ไว้จนส่งสลิปสำเร็จ และเก็บเลขคำสั่งซื้อ</p>
 <p id="sale-status" class="note" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="modal"><div id="content"></div><div class="row"><button class="outline" onclick="modal.close()">ปิด</button></div></dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="./config.js"></script>
 <script>
-// The legacy checkout is retained but no demo products are offered.
-const books=[];
-const sb=supabase.createClient(window.CFG.url,window.CFG.key);
-let basket=[],owned=[],member=false,orders=[],uid=null,profile=null;
-function persist(){if(!uid)return;try{localStorage.setItem('kf_book_demo_'+uid,JSON.stringify({owned,orders}))}catch{}}
-function loadDemo(id){uid=id;member=!!id;owned=[];orders=[];if(id)try{const s=JSON.parse(localStorage.getItem('kf_book_demo_'+id)||'{}');owned=s.owned||[];orders=(s.orders||[]).map(o=>({...o,date:new Date(o.date)}))}catch{}}
-const el=id=>document.getElementById(id),modal=el('modal');
-let publishedCatalog=[],catalogState='loading',catalogPending=false,lastCatalogStart=0;
-const catalogPrice=new Intl.NumberFormat('th-TH',{style:'currency',currency:'THB'});
-function appendCatalogCard(row){
- const make=(tag,txt,klass)=>{const n=document.createElement(tag);n.textContent=txt;if(klass)n.className=klass;return n};
- const card=make('article','','book'),cover=make('div','','cover');
- cover.style.setProperty('--a','#174b87');cover.style.setProperty('--b','#248caa');
- cover.append(make('small','KHAOFEED / BOOKS'),make('strong',row.title),make('small','PDF EDITION'));
- card.append(cover,make('span','หนังสือจากร้าน · PDF','tag'),make('h3',row.title));
- if(row.description)card.append(make('p',row.description,'live-description'));
- card.append(make('div',row.price_satang===0?'ฟรี':catalogPrice.format(row.price_satang/100),'price'));
- if(row.price_satang===0){
-  const button=make('button','รับ PDF ฟรี','primary'),status=make('p','','note');
-  button.type='button';
-  button.setAttribute('aria-label','รับ PDF ฟรี '+row.title);
-  status.setAttribute('role','status');
-  button.addEventListener('click',()=>downloadFreeBook(row.id,button,status));
-  card.append(button,status);
- }else if(window.KF_SALES)window.KF_SALES.purchaseCard(row,card);
- else card.append(make('p','กำลังตรวจสถานะร้าน…','note'));
- el('books').append(card);
-}
-async function downloadFreeBook(id,button,status){
- if(button.disabled)return;
- button.disabled=true;
- status.textContent='กำลังเตรียมไฟล์ PDF…';
- const timer=new AbortController(), stop=setTimeout(()=>timer.abort(),14000);
- try {
-  const origin=new URL(window.CFG.url).origin;
-  const {data:driveUrl,error:driveError}=await sb.rpc('kf_bookstore_free_drive',{target_id:id}).abortSignal(timer.signal);
-  if(driveError)throw driveError;
-  if(driveUrl){
-   const allowed=/^https:\/\/drive[.]google[.]com\/file\/d\/[A-Za-z0-9_-]{10,150}\/view(?:[?]resourcekey=[A-Za-z0-9_-]{1,180})?$/;
-   if(typeof driveUrl!=='string'||!allowed.test(driveUrl))throw Error('Invalid Drive link');
-   window.location.assign(driveUrl);
-   status.textContent='กำลังเปิด PDF ใน Google Drive…';
-   return;
-  }
-  const endpoint=new URL('/functions/v1/bookstore-free-pdf',origin);
-  endpoint.searchParams.set('id',id);
-  const response=await fetch(endpoint,{headers:{apikey:window.CFG.key},signal:timer.signal,cache:'no-store'});
-  if(response.status===404){
-   status.textContent='เล่มนี้ไม่พร้อมให้ดาวน์โหลดแล้ว';
-   loadPublishedCatalog();
-   return;
-  }
-  if(!response.ok)throw Error('Download unavailable');
-  const signed=new URL((await response.json()).url);
-  if(signed.origin!==origin||!signed.pathname.startsWith('/storage/v1/object/sign/kf-bookstore-private-pdfs/'+id+'/')||!signed.searchParams.has('token'))throw Error('Invalid download');
-  const link=document.createElement('a');
-  link.href=signed.href;
-  link.referrerPolicy='no-referrer';
-  link.hidden=true;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  status.textContent='เริ่มดาวน์โหลดแล้ว ตรวจไฟล์ในโฟลเดอร์ดาวน์โหลดได้เลย';
- }catch{status.textContent='ดาวน์โหลดไม่สำเร็จ กรุณาลองอีกครั้ง';}
- finally{clearTimeout(stop);button.disabled=false;}
-}
-async function loadPublishedCatalog(){
- if(catalogPending||Date.now()-lastCatalogStart<1200)return;
- catalogPending=true;
- lastCatalogStart=Date.now();
- const guard = new AbortController();
- const timer = window.setTimeout(()=>guard.abort(),12000);
- try {
-  const records=new Map(),pageSize=200;
-  for(let start=0;;start+=pageSize){
-   const {data,error}=await sb.rpc('kf_bookstore_public_catalog').order('id',{ascending:true}).range(start,start+pageSize-1).abortSignal(guard.signal);
-   if(error||!Array.isArray(data))throw Error('Catalog unavailable');
-   for(const row of data){
-    if(typeof row.id==='string'&&typeof row.title==='string'&&typeof row.description==='string'&&Number.isInteger(row.price_satang)&&row.price_satang>=0)records.set(row.id,row);
-   }
-   if(data.length<pageSize)break;
-  }
-  publishedCatalog=[...records.values()];
-  catalogState='ready';
- }catch{
-  publishedCatalog=[];
-  catalogState='error';
- }finally{
-  window.clearTimeout(timer);
-  catalogPending=false;
-  render();
- }
-}
-function render(){
- const status=el('catalogStatus'),grid=el('books');
- grid.replaceChildren();
- status.hidden=false;
- if(catalogState==='loading')status.textContent='กำลังโหลดรายการหนังสือ…';
- else if(catalogState==='error')status.textContent='โหลดรายการหนังสือไม่สำเร็จ กรุณารีเฟรชเพื่อลองใหม่';
- else {
-  const term=el('search').value.trim().toLowerCase();
-  const visible=publishedCatalog.filter(row=>row.title.toLowerCase().includes(term));
-  for(const row of visible)appendCatalogCard(row);
-  status.hidden=visible.length>0;
-  if(!visible.length)status.textContent=publishedCatalog.length?'ไม่พบหนังสือที่ค้นหา':'ยังไม่มีหนังสือที่เผยแพร่';
- }
- el('count').textContent=basket.length;
-}
-function show(html){el('content').innerHTML=html;if(!modal.open)modal.showModal()}
-function ordersView(){if(window.KF_SALES)window.KF_SALES.history();else show('<h2>คำสั่งซื้อของฉัน</h2><p>กำลังโหลดระบบคำสั่งซื้อ กรุณาลองใหม่</p>')}
-function cartView(){show('<h2>ตะกร้าหนังสือ</h2>'+(basket.map(i=>'<div class="row"><span>'+books[i][0]+'</span><button class="outline" onclick="removeBook('+i+')">นำออก</button></div>').join('')||'<p>ตะกร้ายังว่าง</p>')+'<p class="price">รวม ฿'+basket.reduce((a,i)=>a+books[i][2],0)+'</p>'+(basket.length?'<form id="deliveryForm"><label class="field">อีเมลสำหรับรับหนังสือ PDF<input id="deliveryEmail" type="email" required autocomplete="email" placeholder="name@gmail.com"></label><p class="note">ขั้นตอนนี้บันทึกอีเมลเพื่อทดลองหน้า QR เท่านั้น ยังไม่มีการส่งไฟล์</p><button class="primary" type="submit">ดู QR ตามยอดรวม</button></form>':''));if(basket.length){el('deliveryEmail').value=profile?.email||sessionStorage.getItem('kf_delivery_email')||'';el('deliveryForm').onsubmit=e=>{e.preventDefault();sessionStorage.setItem('kf_delivery_email',el('deliveryEmail').value.trim());showPaymentQR()}}}
-function removeBook(i){basket=basket.filter(x=>x!==i);render();cartView()}
-async function sendTestMail(){const status=el('testMailStatus'),button=el('testMailButton'),email=sessionStorage.getItem('kf_delivery_email');if(!email){status.textContent='กรุณากรอกอีเมลในตะกร้าก่อน';return}const {data:{session}}=await sb.auth.getSession();if(!session){status.textContent='กรุณาเข้าสู่ระบบก่อนส่งไฟล์ทดสอบ';return}button.disabled=true;status.textContent='กำลังส่งไฟล์ทดสอบ…';try{const response=await fetch(window.CFG.url+'/functions/v1/bookstore-test-mail',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token,'apikey':window.CFG.key,'Content-Type':'application/json'},body:JSON.stringify({email})});const result=await response.json();if(!response.ok)throw new Error(result.error||'ส่งไม่สำเร็จ');status.textContent='ระบบส่งไฟล์ทดสอบแล้ว กรุณาตรวจกล่องจดหมายและสแปม'}catch(error){status.textContent='ยังส่งไม่ได้ '+error.message}finally{button.disabled=false}}
-function qrField(id,value){return id+String(value.length).padStart(2,'0')+value}
-function qrChecksum(input){let crc=0xffff;for(let i=0;i<input.length;i++){crc^=input.charCodeAt(i)<<8;for(let b=0;b<8;b++)crc=crc&0x8000?(crc<<1)^0x1021:crc<<1;crc&=0xffff}return crc.toString(16).toUpperCase().padStart(4,'0')}
-function promptPayPayload(amount){const phone='0066'+'0917319153'.slice(1);const account=qrField('00','A000000677010111')+qrField('01',phone);const body=qrField('00','01')+qrField('01','12')+qrField('29',account)+qrField('53','764')+qrField('54',amount.toFixed(2))+qrField('58','TH')+'6304';return body+qrChecksum(body)}
-function showPaymentQR(){if(!basket.length)return cartView();const amount=basket.reduce((total,i)=>total+books[i][2],0);show('<span class="tag">ตัวอย่าง QR ตามยอดสินค้า</span><h2>ยอด ฿'+amount.toFixed(2)+'</h2><p>PromptPay 091-731-9153<br>กรุงไทย · ชัชวาล มังคละ</p><div id="paymentQr" style="display:flex;justify-content:center;margin:20px auto"></div><p class="note" style="color:#b45309">QR นี้โอนเงินจริงได้ หากสแกนและยืนยันในแอปธนาคาร ขณะนี้ร้านยังไม่ตรวจสลิปหรือส่งหนังสืออัตโนมัติ กรุณาอย่าโอนเพื่อทดลอง</p><button class="outline" onclick="cartView()">กลับตะกร้า</button><div style="margin-top:18px;border-top:1px solid #d8e0ed;padding-top:14px"><b>ทดสอบส่งไฟล์ทางอีเมล</b><p class="note">ใช้ตรวจการส่งไฟล์เท่านั้น ไม่มีการยืนยันชำระเงิน</p><button class="outline" id="testMailButton" onclick="sendTestMail()">ส่งไฟล์ทดสอบ</button><p id="testMailStatus" role="status"></p></div>');if(typeof QRCode==='undefined'){el('paymentQr').textContent='โหลดภาพ QR ไม่สำเร็จ';return}new QRCode(el('paymentQr'),{text:promptPayPayload(amount),width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}
-function escapeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function displayName(){const m=profile?.user_metadata||{};return m.user_name||m.preferred_username||m.full_name||m.name||profile?.email?.split('@')[0]||'สมาชิก'}
-function accountView(){if(member){
- const name=escapeText(displayName()),email=escapeText(profile?.email||'');
- show('<span class="tag">KHAOFEED ACCOUNT</span><div class="profile-head"><div class="avatar" id="profileInitial"></div><div><div class="profile-name">'+name+'</div><div class="muted" style="font-size:13px;overflow-wrap:anywhere">'+email+'</div></div></div><h2 style="font-size:18px">เมนูบัญชี</h2><button class="menu-item" onclick="editProfile()"><span>แก้ไขโปรไฟล์<small>เปลี่ยนชื่อที่แสดง</small></span><span>›</span></button><button class="menu-item" onclick="ordersView()"><span>คำสั่งซื้อของฉัน<small>ติดตามสถานะและดูประวัติ</small></span><span>›</span></button><button class="menu-item" onclick="libraryView()"><span>คลังหนังสือ<small>ดูหนังสือที่ได้รับ</small></span><span>›</span></button><button class="menu-item" onclick="toggleTheme()"><span>โหมดสี<small id="themeLabel"></small></span><span>◐</span></button><button class="menu-item danger" onclick="signOut()">ออกจากระบบ</button>');
- el('profileInitial').textContent=Array.from(displayName())[0]||'K';el('themeLabel').textContent=isDark()?'มืด':'สว่าง';return}
- authView(false);
-}
-function editProfile(){show('<span class="tag">KHAOFEED ACCOUNT</span><h2>แก้ไขโปรไฟล์</h2><form id="profileForm"><label class="field">ชื่อที่แสดง<input id="profileName" required maxlength="60"></label><button class="primary" type="submit">บันทึกชื่อ</button><p id="profileStatus" role="status"></p></form><button class="outline" onclick="accountView()">กลับเมนูบัญชี</button>');
- el('profileName').value=displayName();el('profileForm').onsubmit=async e=>{e.preventDefault();const name=el('profileName').value.trim();if(!name)return;el('profileStatus').textContent='กำลังบันทึก…';const {data,error}=await sb.auth.updateUser({data:{full_name:name,user_name:name}});if(error){el('profileStatus').textContent=error.message;return}profile=data.user;refreshAccount();accountView()};
-}
-function authView(signup){
- show('<span class="tag">KHAOFEED ACCOUNT</span><h2>'+(signup?'สมัครสมาชิก':'เข้าสู่ระบบ')+'</h2><p class="auth-intro">ใช้บัญชี KhaoFeed เดียวกับฟีดข่าว เพื่อดูคำสั่งซื้อและคลังหนังสือของคุณ</p><div class="auth-tabs"><button type="button" class="'+(!signup?'selected':'')+'" onclick="authView(false)">เข้าสู่ระบบ</button><button type="button" class="'+(signup?'selected':'')+'" onclick="authView(true)">สมัครสมาชิก</button></div><form id="authForm"><label class="field">อีเมล<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label class="field">รหัสผ่าน<input id="password" type="password" required minlength="6" autocomplete="'+(signup?'new-password':'current-password')+'" placeholder="อย่างน้อย 6 ตัวอักษร"></label><button class="primary" style="width:100%" type="submit">'+(signup?'สร้างบัญชี KhaoFeed':'เข้าสู่ระบบ')+'</button><p id="authMessage" role="status"></p></form>');
- el('authForm').onsubmit=e=>{e.preventDefault();authSubmit(signup)};
- window.KF_LOGIN?.showOptions(el('authForm'));
-}
-function applyBookstoreSession(user){profile=user;loadDemo(user.id);refreshAccount();accountView()}
-async function authSubmit(signup){const email=el('email').value,password=el('password').value;el('authMessage').textContent='กำลังดำเนินการ…';try{const {data,error}=signup?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email,password});if(error)throw error;if(data.session){applyBookstoreSession(data.session.user)}else el('authMessage').textContent='โปรดตรวจอีเมลเพื่อยืนยันบัญชี'}catch(e){el('authMessage').textContent=e.message}}
-function refreshAccount(){el('account').textContent=member?displayName()+' ▾':'เข้าสู่ระบบ';render()}
-async function signOut(){const {error}=await sb.auth.signOut();if(error){show('<p>ออกจากระบบไม่สำเร็จ</p>');return}profile=null;loadDemo(null);refreshAccount();accountView()}
-function libraryView(){show('<h2>คลังหนังสือของฉัน</h2><p>ยังไม่มีหนังสือในคลัง</p>')}
-function isDark(){return document.documentElement.dataset.theme==='dark'}
-function applyTheme(){let dark;try{dark=JSON.parse(localStorage.getItem('kf_dark'))}catch{}if(typeof dark!=='boolean')dark=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';el('themeToggle').textContent=dark?'☀':'☾';el('themeToggle').title=dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด';if(el('themeLabel'))el('themeLabel').textContent=dark?'มืด':'สว่าง'}
-function toggleTheme(){localStorage.setItem('kf_dark',JSON.stringify(!isDark()));applyTheme()}
-applyTheme();el('themeToggle').onclick=toggleTheme;window.addEventListener('storage',e=>{if(e.key==='kf_dark')applyTheme()});
-el('cart').onclick=cartView;el('library').onclick=()=>member?libraryView():accountView();el('account').onclick=accountView;el('search').oninput=render;render();loadPublishedCatalog();
-window.addEventListener('focus',()=>{if(document.visibilityState==='visible')loadPublishedCatalog()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadPublishedCatalog()});
-window.setInterval(()=>{if(document.visibilityState==='visible')loadPublishedCatalog()},60000);
-sb.auth.getSession().then(({data})=>{profile=data.session?.user||null;loadDemo(profile?.id||null);refreshAccount()}).catch(()=>{});
-sb.auth.onAuthStateChange((_event,session)=>{profile=session?.user||null;if((profile?.id||null)!==uid)loadDemo(profile?.id||null);refreshAccount()});
-
-</script>
-</body>
-</html>
-
+const sb=supabase.createClient(window.CFG.url,window.CFG.key),modal=document.getElementById('modal');
+function show(html){document.getElementById('content').innerHTML=html;if(!modal.open)modal.showModal()}
+function accountView(){show('<h2>ล็อกอินที่หน้าร้านใหม่</h2><p>เข้าด้วยอีเมลเดิมที่ใช้สั่งซื้อเพื่อค้นหาออเดอร์</p><p><a class="primary" href="https://khaofeed-books.pages.dev/bookstore">ไปหน้าร้านใหม่</a></p>')}
+</script></body></html>
