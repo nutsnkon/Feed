@@ -58,7 +58,7 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
 <section class="hero"><div><div class="eyebrow">DIGITAL BOOKSTORE</div><h1>ร้านหนังสือออนไลน์</h1><p>เลือกอ่านหนังสือ PDF ที่เหมาะกับคุณ</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">เลือกดูหนังสือ ↓</button></div><div class="stack" aria-hidden="true"><div class="mini">✦</div><div class="mini">◈</div></div></section>
 <section id="catalog"><div class="section"><div><div class="tag">BOOK CATALOG</div><h2>หนังสือที่เผยแพร่</h2></div><input class="search" id="search" placeholder="ค้นหาชื่อหนังสือ"></div>
 <p class="note live-catalog-note" id="catalogStatus" role="status">กำลังโหลดรายการหนังสือ…</p><div class="grid" id="books"></div></section>
-<p class="note" id="demo-note">รายการจากร้านแสดงราคาที่เจ้าของกำหนด • ตะกร้าเดิมใช้ทดลองเท่านั้น • ยังไม่เปิดสั่งซื้อหนังสือจากร้าน</p>
+<p class="note" id="demo-note">เล่มฟรีรับ PDF ได้เลย ไม่ต้องเข้าตะกร้าหรือชำระเงิน • เล่มมีราคายังไม่เปิดสั่งซื้อ</p>
 </main>
 <dialog id="modal"><div id="content"></div><div class="row"><button class="outline" onclick="modal.close()">ปิด</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -81,8 +81,45 @@ function appendCatalogCard(row){
  cover.append(make('small','KHAOFEED / BOOKS'),make('strong',row.title),make('small','PDF EDITION'));
  card.append(cover,make('span','หนังสือจากร้าน · PDF','tag'),make('h3',row.title));
  if(row.description)card.append(make('p',row.description,'live-description'));
- card.append(make('div',row.price_satang===0?'ฟรี':catalogPrice.format(row.price_satang/100),'price'),make('p','ยังไม่เปิดสั่งซื้อ','note'));
+ card.append(make('div',row.price_satang===0?'ฟรี':catalogPrice.format(row.price_satang/100),'price'));
+ if(row.price_satang===0){
+  const button=make('button','รับ PDF ฟรี','primary'),status=make('p','','note');
+  button.type='button';
+  button.setAttribute('aria-label','รับ PDF ฟรี '+row.title);
+  status.setAttribute('role','status');
+  button.addEventListener('click',()=>downloadFreeBook(row.id,button,status));
+  card.append(button,status);
+ }else card.append(make('p','ยังไม่เปิดสั่งซื้อ','note'));
  el('books').append(card);
+}
+async function downloadFreeBook(id,button,status){
+ if(button.disabled)return;
+ button.disabled=true;
+ status.textContent='กำลังเตรียมไฟล์ PDF…';
+ const timer=new AbortController(), stop=setTimeout(()=>timer.abort(),14000);
+ try {
+  const origin=new URL(window.CFG.url).origin;
+  const endpoint=new URL('/functions/v1/bookstore-free-pdf',origin);
+  endpoint.searchParams.set('id',id);
+  const response=await fetch(endpoint,{headers:{apikey:window.CFG.key},signal:timer.signal,cache:'no-store'});
+  if(response.status===404){
+   status.textContent='เล่มนี้ไม่พร้อมให้ดาวน์โหลดแล้ว';
+   loadPublishedCatalog();
+   return;
+  }
+  if(!response.ok)throw Error('Download unavailable');
+  const signed=new URL((await response.json()).url);
+  if(signed.origin!==origin||!signed.pathname.startsWith('/storage/v1/object/sign/kf-bookstore-private-pdfs/'+id+'/')||!signed.searchParams.has('token'))throw Error('Invalid download');
+  const link=document.createElement('a');
+  link.href=signed.href;
+  link.referrerPolicy='no-referrer';
+  link.hidden=true;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  status.textContent='เริ่มดาวน์โหลดแล้ว ตรวจไฟล์ในโฟลเดอร์ดาวน์โหลดได้เลย';
+ }catch{status.textContent='ดาวน์โหลดไม่สำเร็จ กรุณาลองอีกครั้ง';}
+ finally{clearTimeout(stop);button.disabled=false;}
 }
 async function loadPublishedCatalog(){
  if(catalogPending||Date.now()-lastCatalogStart<1200)return;
