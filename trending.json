@@ -1,1082 +1,137 @@
 [
   {
-    "id": "BV7dNvD9cNQ",
-    "title": "[🔴 LIVE ] พระราชพิธีถวายพระเพลิงพระบรมศพ สมเด็จพระพันปีหลวง",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T17:35:33+00:00",
-    "view_count": 466486,
-    "thumbnail": "https://i.ytimg.com/vi/BV7dNvD9cNQ/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=BV7dNvD9cNQ"
-  },
-  {
-    "id": "J1D5NmyCa_E",
-    "title": "ถ่ายทอดสดพระราชพิธีทรงบำเพ็ญพระราชกุศลออกพระเมรุ",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-15T13:26:58+00:00",
-    "view_count": 313943,
-    "thumbnail": "https://i.ytimg.com/vi/J1D5NmyCa_E/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=J1D5NmyCa_E"
-  },
-  {
-    "id": "ZSnqSBNmLa0",
-    "title": "[Live] 20.00-24.00 น. พระราชพิธีถวายพระเพลิงพระบรมศพ | ช่วงที่ 3 | 16 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T17:23:30+00:00",
-    "view_count": 298619,
-    "thumbnail": "https://i.ytimg.com/vi/ZSnqSBNmLa0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=ZSnqSBNmLa0"
-  },
-  {
-    "id": "ngZ6eH67E9U",
-    "title": "[ถ่ายทอดสด] พระราชพิธีถวายพระเพลิงพระบรมศพ สมเด็จพระพันปีหลวง | ๑๖ ธันวาคม ๒๕๖๙",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T17:28:12+00:00",
-    "view_count": 275280,
-    "thumbnail": "https://i.ytimg.com/vi/ngZ6eH67E9U/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=ngZ6eH67E9U"
-  },
-  {
-    "id": "xu_xDXL7lds",
-    "title": "ถ่ายทอดสด พระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระพันปีหลวง 16 ธ.ค. 2569",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-16T17:28:25+00:00",
-    "view_count": 144737,
-    "thumbnail": "https://i.ytimg.com/vi/xu_xDXL7lds/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=xu_xDXL7lds"
-  },
-  {
-    "id": "_8cLMKejUZg",
-    "title": "รับชมประมวลพระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระพันปีหลวง - BBC News ไทย",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-16T18:34:27+00:00",
-    "view_count": 116351,
-    "thumbnail": "https://i.ytimg.com/vi/_8cLMKejUZg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=_8cLMKejUZg"
-  },
-  {
-    "id": "ULqIVFMXPEc",
-    "title": "[ถ่ายทอดสด] พระราชพิธีอัญเชิญพระโกศพระบรมศพ สู่พระเมรุมาศ ณ มณฑลพิธีท้องสนามหลวง | ๑๖ ธันวาคม ๒๕๖๙",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T07:03:23+00:00",
-    "view_count": 101543,
-    "thumbnail": "https://i.ytimg.com/vi/ULqIVFMXPEc/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=ULqIVFMXPEc"
-  },
-  {
-    "id": "089lkAGtFmY",
-    "title": "[Live] Royal Cremation Ceremony | Part 3 | Dec. 16, 2026",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T17:23:30+00:00",
-    "view_count": 92599,
-    "thumbnail": "https://i.ytimg.com/vi/089lkAGtFmY/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=089lkAGtFmY"
-  },
-  {
-    "id": "kRivcz_jzXk",
-    "title": "ประมวลภาพประวัติศาสตร์พระราชพิธีอัญเชิญพระโกศพระบรมศพ “พระพันปีหลวง” - BBC News ไทย",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-16T12:30:30+00:00",
-    "view_count": 69811,
-    "thumbnail": "https://i.ytimg.com/vi/kRivcz_jzXk/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=kRivcz_jzXk"
-  },
-  {
-    "id": "wwmMlNVw7I8",
-    "title": "สหรัฐฯ วุ่น! ส่ง ฮ.ตามหา หลังอิหร่านยึดเรือโดรน Corsair ลำที่ 2 | เข้มข่าวค่ำ | 16 ธ.ค. 69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T12:31:11+00:00",
-    "view_count": 65313,
-    "thumbnail": "https://i.ytimg.com/vi/wwmMlNVw7I8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=wwmMlNVw7I8"
-  },
-  {
-    "id": "Blfo-zaKjLE",
-    "title": "ถ่ายทอดสด ขันข่าวเช้าตรู่ (ช่วงที่1) วันที่ 16 ธันวาคม 2569",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-15T22:22:38+00:00",
-    "view_count": 64401,
-    "thumbnail": "https://i.ytimg.com/vi/Blfo-zaKjLE/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=Blfo-zaKjLE"
-  },
-  {
-    "id": "vJsM1Fy5PSo",
-    "title": "ประชาชนร่วมถวายดอกไม้จันทน์ ณ ลานเซ็นทรัลเวิลด์",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T05:45:30+00:00",
-    "view_count": 52345,
-    "thumbnail": "https://i.ytimg.com/vi/vJsM1Fy5PSo/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=vJsM1Fy5PSo"
-  },
-  {
-    "id": "Bc7r_aG8oqI",
-    "title": "ตำรวจในสหรัฐฯ ฉีดสเปรย์พริกไทย และช็อตไฟฟ้าหญิงวัย 70 ปี - BBC News ไทย",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-15T13:25:27+00:00",
-    "view_count": 51340,
-    "thumbnail": "https://i.ytimg.com/vi/Bc7r_aG8oqI/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=Bc7r_aG8oqI"
-  },
-  {
-    "id": "PX31vbX7aH8",
-    "title": "ถ่ายทอดสด ขันข่าวเช้าตรู่ (ช่วงที่2) วันที่ 16 ธันวาคม 2569",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-15T23:01:15+00:00",
-    "view_count": 47376,
-    "thumbnail": "https://i.ytimg.com/vi/PX31vbX7aH8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=PX31vbX7aH8"
-  },
-  {
-    "id": "XZW06-ci0kk",
-    "title": "🔴 Live เข้มข่าวค่ำ | \"ทรัมป์\" ป้อง \"ปูติน\" หนุน \"เซเลนสกี\" ลาออกยุติสงคราม | 16 ธ.ค. 69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T12:03:54+00:00",
-    "view_count": 47094,
-    "thumbnail": "https://i.ytimg.com/vi/XZW06-ci0kk/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=XZW06-ci0kk"
-  },
-  {
-    "id": "GvzTKtAJvk0",
-    "title": "สิ้นสุดพระราชพิธีบนพระเมรุมาศ ถวายพระเพลิงพระบรมศพสมเด็จพระพันปีหลวง",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T17:25:23+00:00",
-    "view_count": 44644,
-    "thumbnail": "https://i.ytimg.com/vi/GvzTKtAJvk0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=GvzTKtAJvk0"
-  },
-  {
-    "id": "P3jStfw3YiA",
-    "title": "ในหลวง-พระราชินี พร้อมด้วยพระบรมวงศานุวงศ์ เสด็จมายังพระที่นั่งทรงธรรม",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T16:29:41+00:00",
-    "view_count": 38030,
-    "thumbnail": "https://i.ytimg.com/vi/P3jStfw3YiA/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=P3jStfw3YiA"
-  },
-  {
-    "id": "_okcJCzPnOU",
-    "title": "\"ศึกพรหมาศ\" โขนหน้าไฟ ในพระราชพิธีถวายพระเพลิงพระบรมศพ \"สมเด็จพระพันปีหลวง\"",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T14:33:22+00:00",
-    "view_count": 35547,
-    "thumbnail": "https://i.ytimg.com/vi/_okcJCzPnOU/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=_okcJCzPnOU"
-  },
-  {
-    "id": "LcXmxl9XYfQ",
-    "title": "ในหลวง-พระราชินี เสด็จขึ้นพระเมรุมาศ ปิดพระฉากและพระวิสูตร เพื่อเตรียมการถวายพระเพลิงพระบรมศพ",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T15:52:36+00:00",
-    "view_count": 33996,
-    "thumbnail": "https://i.ytimg.com/vi/LcXmxl9XYfQ/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=LcXmxl9XYfQ"
-  },
-  {
-    "id": "DaEsuJAUi08",
-    "title": "[🔴 LIVE ] พระราชพิธีเก็บพระบรมอัฐิ สมเด็จพระพันปีหลวง  ณ พระเมรุมาศ ท้องสนามหลวง",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T07:37:51+00:00",
-    "view_count": 33557,
-    "thumbnail": "https://i.ytimg.com/vi/DaEsuJAUi08/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=DaEsuJAUi08"
-  },
-  {
-    "id": "Jb_kRhTpEHg",
-    "title": "เปิดใจชาวพิษณุโลก สุดอาลัย “สมเด็จพระพันปีหลวง“ เผยมากราบพระบรมศพ 37 ครั้ง | เข้มข่าวค่ำ | 16 ธ.ค.69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T11:42:17+00:00",
-    "view_count": 33345,
-    "thumbnail": "https://i.ytimg.com/vi/Jb_kRhTpEHg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=Jb_kRhTpEHg"
-  },
-  {
-    "id": "0F-W69f6aeY",
-    "title": "ลูกเขย ป.โท โหด สังหารแม่ยายเป็นแพทย์หญิง อำพรางศพใส่ถัง",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-16T03:40:00+00:00",
-    "view_count": 32889,
-    "thumbnail": "https://i.ytimg.com/vi/0F-W69f6aeY/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=0F-W69f6aeY"
-  },
-  {
-    "id": "Gnb5F74rlMg",
-    "title": "ในหลวง-ราชินี เสด็จขึ้นพระเมรุมาศ ทรงจุดธูปเทียนดอกไม้จันทน์ ถวายพระเพลิงพระบรมศพ (จริง)",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T16:30:47+00:00",
-    "view_count": 30965,
-    "thumbnail": "https://i.ytimg.com/vi/Gnb5F74rlMg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=Gnb5F74rlMg"
-  },
-  {
-    "id": "b-i40CyTqus",
-    "title": "Highlight | \"เนทันยาฮู\" ซัด \"ไอเซนคอต\" ไม่สมควรได้รับความไว้วางใจจากประชาชน | PPTV News | 16 ธ.ค.69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T12:23:16+00:00",
-    "view_count": 29051,
-    "thumbnail": "https://i.ytimg.com/vi/b-i40CyTqus/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=b-i40CyTqus"
-  },
-  {
-    "id": "g8hJ_mKCMMM",
-    "title": "วันใหม่ไทยพีบีเอส  | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-17T00:05:18+00:00",
-    "view_count": 27006,
-    "thumbnail": "https://i.ytimg.com/vi/g8hJ_mKCMMM/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=g8hJ_mKCMMM"
-  },
-  {
-    "id": "z2cZT7rV8Q0",
-    "title": "\"กองกำลังว้า\" ยกระดับหน่วยงานคุมเหมืองแร่ ตรวจเข้มสารหนู | เข้มข่าวค่ำ | 16 ธ.ค.69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T11:41:17+00:00",
-    "view_count": 25900,
-    "thumbnail": "https://i.ytimg.com/vi/z2cZT7rV8Q0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=z2cZT7rV8Q0"
-  },
-  {
-    "id": "iijynmRr-zs",
-    "title": "ขันข่าวเช้าตรู่ วันที่ 16 ธันวาคม พ.ศ. 2569",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-16T02:00:08+00:00",
-    "view_count": 22039,
-    "thumbnail": "https://i.ytimg.com/vi/iijynmRr-zs/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=iijynmRr-zs"
-  },
-  {
-    "id": "qhEqo0I38b0",
-    "title": "ริ้วขบวนที่ ๒ เชิญพระโกศสู่มณฑลพิธีท้องสนามหลวง พระราชพิธีถวายพระเพลิงพระบรมศพฯ",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T08:25:42+00:00",
-    "view_count": 19883,
-    "thumbnail": "https://i.ytimg.com/vi/qhEqo0I38b0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=qhEqo0I38b0"
-  },
-  {
-    "id": "INsLTR1tMl4",
-    "title": "ถ่ายทอดสด พระราชพิธีอัญเชิญพระโกศพระบรมศพสมเด็จพระพันปีหลวงไปยังพระเมรุมาศ 16 ธ.ค. 2569",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-16T07:04:32+00:00",
-    "view_count": 19529,
-    "thumbnail": "https://i.ytimg.com/vi/INsLTR1tMl4/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=INsLTR1tMl4"
-  },
-  {
-    "id": "iSr5NT3XOjk",
-    "title": "โขนหน้าไฟเรื่องรามเกียรติ์ชุด  “ศึกพรหมาศ” ในพระราชพิธีถวายพระเพลิงพระบรมศพ",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T14:26:13+00:00",
-    "view_count": 18773,
-    "thumbnail": "https://i.ytimg.com/vi/iSr5NT3XOjk/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=iSr5NT3XOjk"
-  },
-  {
-    "id": "aeH-43KRv3g",
-    "title": "🔴LIVE : #ห้องข่าวหัวเขียว - #ข่าวเช้าหัวเขียว | 17 ธ.ค. 69",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-17T00:33:49+00:00",
-    "view_count": 18492,
-    "thumbnail": "https://i.ytimg.com/vi/aeH-43KRv3g/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=aeH-43KRv3g"
-  },
-  {
-    "id": "DqMoR15RR8o",
-    "title": "ประชาชนเฝ้าฯ ส่งเสด็จ\"พระพันปีหลวง\" และร่วมพระราชพิธีถวายพระเพลิงพระบรมศพ",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-16T03:11:11+00:00",
-    "view_count": 17313,
-    "thumbnail": "https://i.ytimg.com/vi/DqMoR15RR8o/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=DqMoR15RR8o"
-  },
-  {
-    "id": "mhWTYOfqvuk",
-    "title": "ประชาชน จับจองพื้นที่ข้ามคืน รอเข้าจุดคัดกรองร่วมพระราชพิธีฯ",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-15T16:26:23+00:00",
-    "view_count": 17182,
-    "thumbnail": "https://i.ytimg.com/vi/mhWTYOfqvuk/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=mhWTYOfqvuk"
-  },
-  {
-    "id": "BXnB49-_NaY",
-    "title": "\"สุณัย\" แฉ! ไทยเทาร่วมมือรัสเซียหลอกคนไปรบ เผยต้องเจอชะตากรรมโหด | PPTV News",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T10:50:56+00:00",
-    "view_count": 17127,
-    "thumbnail": "https://i.ytimg.com/vi/BXnB49-_NaY/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=BXnB49-_NaY"
-  },
-  {
-    "id": "DP_KB_a-BsY",
-    "title": "ในหลวง-พระราชินี ทรงฉลองพระองค์เครื่องแบบ “ทหารเสือราชินี” ร่วมริ้วขบวนพระบรมราชอิสริยยศ",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T13:30:00+00:00",
-    "view_count": 14235,
-    "thumbnail": "https://i.ytimg.com/vi/DP_KB_a-BsY/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=DP_KB_a-BsY"
-  },
-  {
-    "id": "-p8BnXU4G2M",
-    "title": "\"นายกฯ\" นำ ครม. ร่วมริ้วขบวนพระบรมราชอิสริยยศ   | PPTV News | 16 ธ.ค.69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T09:52:13+00:00",
-    "view_count": 13185,
-    "thumbnail": "https://i.ytimg.com/vi/-p8BnXU4G2M/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=-p8BnXU4G2M"
-  },
-  {
-    "id": "-_LshL24YF4",
-    "title": "ในหลวง-พระราชินี เสด็จขึ้นพระเมรุมาศ เพื่อเตรียมการถวายพระเพลิงพระบรมศพ (จริง) \"สมเด็จพระพันปีหลวง\"",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T15:35:27+00:00",
-    "view_count": 12971,
-    "thumbnail": "https://i.ytimg.com/vi/-_LshL24YF4/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=-_LshL24YF4"
-  },
-  {
-    "id": "sTghCJf2Oss",
-    "title": "พระผู้เสด็จสู่สวรรคาลัย นาทีกลุ่มควันสีขาวพวยพุ่งเหนือพระเมรุมาศ หลังถวายพระเพลิงพระบรมศพ",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T17:14:09+00:00",
-    "view_count": 12878,
-    "thumbnail": "https://i.ytimg.com/vi/sTghCJf2Oss/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=sTghCJf2Oss"
-  },
-  {
-    "id": "xv-6Y2LZi-E",
-    "title": "รายละเอียด 6 ริ้วขบวนพระบรมราชอิสริยยศ พระราชพิธีถวายพระเพลิงพระบรมศพ “สมเด็จพระบรมราชชนนีพันปีหลวง”",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-16T01:00:30+00:00",
-    "view_count": 10578,
-    "thumbnail": "https://i.ytimg.com/vi/xv-6Y2LZi-E/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=xv-6Y2LZi-E"
-  },
-  {
-    "id": "BE0ZUa90pF0",
-    "title": "🔴LIVE :  พสกนิกรเฝ้ารอร่วมพระราชพิธี เก็บพระบรมอัฐิ \"พระพันปีหลวง\" | 17 ธ.ค. 69 | สดไทยรัฐ",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-17T00:34:42+00:00",
-    "view_count": 9720,
-    "thumbnail": "https://i.ytimg.com/vi/BE0ZUa90pF0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=BE0ZUa90pF0"
-  },
-  {
-    "id": "iu8ZCI2QFas",
-    "title": "สงขลารวมใจ! คณะนางรำบาสกว่า 1,800 ชีวิต ร่วมรำถวายอาลัย \"สมเด็จพระพันปีหลวง\" อย่างสมพระเกียรติ",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T15:06:29+00:00",
-    "view_count": 9644,
-    "thumbnail": "https://i.ytimg.com/vi/iu8ZCI2QFas/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=iu8ZCI2QFas"
-  },
-  {
-    "id": "llO5qzalNTQ",
-    "title": "สำรวจจุดสุดท้าย! แกะรอยล่ามือฆ่า \"น้ำฝน\" หมกปั๊มร้าง | 17 ธ.ค. 69 | ไทยรัฐขยี้ข่าว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-16T22:00:30+00:00",
-    "view_count": 9197,
-    "thumbnail": "https://i.ytimg.com/vi/llO5qzalNTQ/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=llO5qzalNTQ"
-  },
-  {
-    "id": "vTHogRp976Q",
-    "title": "พสกนิกรไทย พร้อมใจถวายดอกไม้จันทน์  แสดงความอาลัย \"สมเด็จพระพันปีหลวง\" | เข้มข่าวค่ำ | 16 ธ.ค.69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T11:41:19+00:00",
-    "view_count": 8796,
-    "thumbnail": "https://i.ytimg.com/vi/vTHogRp976Q/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=vTHogRp976Q"
-  },
-  {
-    "id": "CP6_w4F20Tw",
-    "title": "“สมรักษ์ คำสิงห์” อุปสมบทหมู่ที่ จ.มหาสารคาม ถวายเป็นพระราชกุศล “สมเด็จพระบรมราชชนนีพันปีหลวง”",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-16T00:00:27+00:00",
-    "view_count": 8034,
-    "thumbnail": "https://i.ytimg.com/vi/CP6_w4F20Tw/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=CP6_w4F20Tw"
-  },
-  {
-    "id": "Nqko6TZ9-Uo",
-    "title": "กลาโหมหาช่องฟ้อง “สส.กังฟู” กล่าวหาทหาร ยิงพวกเดียวกัน",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-15T11:45:39+00:00",
-    "view_count": 7989,
-    "thumbnail": "https://i.ytimg.com/vi/Nqko6TZ9-Uo/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=Nqko6TZ9-Uo"
-  },
-  {
-    "id": "GwwK0rLs_BA",
-    "title": "🔴LIVE : พสกนิกรหลั่งไหลร่วมพิธีเก็บพระบรมอัฐิ “พระพันปีหลวง” | Live Report | 17 ธ.ค. 69",
-    "channel": "PPTV",
-    "published_at": "2026-12-17T00:32:01+00:00",
-    "view_count": 7625,
-    "thumbnail": "https://i.ytimg.com/vi/GwwK0rLs_BA/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=GwwK0rLs_BA"
-  },
-  {
-    "id": "sCzNb-OgggQ",
-    "title": "ในหลวง-พระราชินี ถวายพระเพลิงพระบรมศพ พระบรมราชชนนีพันปีหลวง | 17 ธ.ค. 69 | ห้องข่าวหัวเขียว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-16T22:54:49+00:00",
-    "view_count": 7228,
-    "thumbnail": "https://i.ytimg.com/vi/sCzNb-OgggQ/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=sCzNb-OgggQ"
-  },
-  {
-    "id": "Vj4yP50Q5Z4",
-    "title": "Live : TNN News ข่าวเช้า วันพฤหัสบดีที่ 17 ธันวาคม พ.ศ.2569 เวลา 06.00-09.00 น.",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:31:48+00:00",
-    "view_count": 6186,
-    "thumbnail": "https://i.ytimg.com/vi/Vj4yP50Q5Z4/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=Vj4yP50Q5Z4"
-  },
-  {
-    "id": "X-uiaIrI1f8",
-    "title": "การแสดงมหรสพสมโภช พระราชพิธีถวายพระเพลิงพระบรมศพ",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-16T04:30:12+00:00",
-    "view_count": 5589,
-    "thumbnail": "https://i.ytimg.com/vi/X-uiaIrI1f8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=X-uiaIrI1f8"
-  },
-  {
-    "id": "BnLYa5Sj5Vo",
-    "title": "พสกนิกรทยอยเดินทาง เข้าพื้นที่ตั้งแต่ช่วงเช้าเพื่อปักหลักเฝ้ารอรับส่งเสด็จ พร้อมร่วมถวายความอาลัย",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T01:26:35+00:00",
-    "view_count": 5533,
-    "thumbnail": "https://i.ytimg.com/vi/BnLYa5Sj5Vo/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=BnLYa5Sj5Vo"
-  },
-  {
-    "id": "SJzVCuoIHkI",
-    "title": "พสกนิกรเฝ้ารอร่วมพระราชพิธีเก็บพระบรมอัฐิพระพันปีหลวง | 17 ธ.ค. 69 | ข่าวเช้าหัวเขียว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-16T23:35:49+00:00",
-    "view_count": 5437,
-    "thumbnail": "https://i.ytimg.com/vi/SJzVCuoIHkI/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=SJzVCuoIHkI"
-  },
-  {
-    "id": "bzpfVg-da78",
-    "title": "\"กาลิบาฟ\" ลั่น \"ระบอบไซออนิสต์\" ใกล้ล่มสลายแล้ว | เข้มข่าวค่ำ | 16 ธ.ค. 69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T12:32:06+00:00",
-    "view_count": 5318,
-    "thumbnail": "https://i.ytimg.com/vi/bzpfVg-da78/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=bzpfVg-da78"
-  },
-  {
-    "id": "nmMS2YQMDTM",
-    "title": "“ทรัมป์” เปิดคฤหาสน์ส่วนตัว เลี้ยงรับรองผู้นำ G20",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-16T05:15:21+00:00",
-    "view_count": 5155,
-    "thumbnail": "https://i.ytimg.com/vi/nmMS2YQMDTM/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=nmMS2YQMDTM"
-  },
-  {
-    "id": "7ohXB4jmVF8",
-    "title": "\"พระนพปฎลมหาเศวตฉัตร\"  ฉัตร 9 ชั้น ถวายพระเกียรติยศสูงสุดแด่ “สมเด็จพระพันปีหลวง”",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T04:28:31+00:00",
-    "view_count": 5127,
-    "thumbnail": "https://i.ytimg.com/vi/7ohXB4jmVF8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=7ohXB4jmVF8"
-  },
-  {
-    "id": "--VXjwgpT3o",
-    "title": "ริ้วขบวนที่ ๑ อัญเชิญพระโกศทองใหญ่โดยพระยานมาศสามลำคาน ขึ้นประดิษฐานในบุษบกพระมหาพิชัยราชรถ",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T04:57:05+00:00",
-    "view_count": 5050,
-    "thumbnail": "https://i.ytimg.com/vi/--VXjwgpT3o/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=--VXjwgpT3o"
-  },
-  {
-    "id": "CkNWY24rDl0",
-    "title": "พสกนิกรชาวร้อยเอ็ดร่วมส่งเสด็จ \"พระพันปีหลวง\"   | PPTV News | 16 ธ.ค.69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T09:51:27+00:00",
-    "view_count": 4888,
-    "thumbnail": "https://i.ytimg.com/vi/CkNWY24rDl0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=CkNWY24rDl0"
-  },
-  {
-    "id": "5xpjFR4P0k0",
-    "title": "ถ่ายทอดสดพระราชพิธีเก็บพระบรมอัฐิ สมเด็จพระบรมราชชนนีพันปีหลวง",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-14T09:14:15+00:00",
-    "view_count": 4821,
-    "thumbnail": "https://i.ytimg.com/vi/5xpjFR4P0k0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=5xpjFR4P0k0"
-  },
-  {
-    "id": "pM9B38IOZAs",
-    "title": "ยกบ้านลอยขึ้นฟ้าด้วยลูกโป่งกว่า 600 ลูก #bbcthai",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-14T11:30:38+00:00",
-    "view_count": 4488,
-    "thumbnail": "https://i.ytimg.com/vi/pM9B38IOZAs/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=pM9B38IOZAs"
-  },
-  {
-    "id": "ppTu-Jj4e3E",
-    "title": "ไทยตอนบนอากาศร้อน ฝนฟ้าคะนองบางพื้นที่ 16-19 ธ.ค.",
-    "channel": "MCOT",
-    "published_at": "2026-12-15T15:21:27+00:00",
-    "view_count": 4083,
-    "thumbnail": "https://i.ytimg.com/vi/ppTu-Jj4e3E/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=ppTu-Jj4e3E"
-  },
-  {
-    "id": "67h5buva3xs",
-    "title": "วินาทีระเบิดหอหล่อเย็นโรงไฟฟ้าถ่านหินในยูเค - BBC News ไทย",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-14T09:30:04+00:00",
-    "view_count": 3964,
-    "thumbnail": "https://i.ytimg.com/vi/67h5buva3xs/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=67h5buva3xs"
-  },
-  {
-    "id": "2bp0de2hjFA",
-    "title": "ผู้ว่าฯ เชียงใหม่ นำประชาชน ร่วมพิธีสวดพระพุทธมนต์ น้อมรำลึกพระมหากรุณาธิคุณ \"สมเด็จพระพันปีหลวง\"",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T14:32:57+00:00",
-    "view_count": 3677,
-    "thumbnail": "https://i.ytimg.com/vi/2bp0de2hjFA/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=2bp0de2hjFA"
-  },
-  {
-    "id": "VUWpN6GO-e0",
-    "title": "คนรุ่นใหม่ในโขนสมเด็จพระพันปีหลวง #bbcthai",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-15T08:00:03+00:00",
-    "view_count": 3636,
-    "thumbnail": "https://i.ytimg.com/vi/VUWpN6GO-e0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=VUWpN6GO-e0"
-  },
-  {
-    "id": "dbHy6EL0er4",
-    "title": "“หมอปลา” หอบหลักฐานแจงตร. ซัดเเรงคนหิวแสง ดึงเด็กเอี่ยว | 17 ธ.ค. 69| ไทยรัฐขยี้ข่าว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-16T22:30:12+00:00",
-    "view_count": 3632,
-    "thumbnail": "https://i.ytimg.com/vi/dbHy6EL0er4/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=dbHy6EL0er4"
-  },
-  {
-    "id": "o1HkR0WmXSA",
-    "title": "ชมความสวยงานของพระมหาพิชัยราชรถ",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T07:58:15+00:00",
-    "view_count": 3607,
-    "thumbnail": "https://i.ytimg.com/vi/o1HkR0WmXSA/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=o1HkR0WmXSA"
-  },
-  {
-    "id": "t0D1K4207gs",
-    "title": "มุมการเมือง | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-17T00:34:00+00:00",
-    "view_count": 3318,
-    "thumbnail": "https://i.ytimg.com/vi/t0D1K4207gs/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=t0D1K4207gs"
-  },
-  {
-    "id": "gQH59rBSA-w",
-    "title": "เปิดเกมส์ 16 ธ.ค. 69 “ลิเวอร์พูล” ดวล “บอร์นมัธ” คาราบาว คัพ รอบ 8 ทีม คืนนี้",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-16T03:00:35+00:00",
-    "view_count": 3302,
-    "thumbnail": "https://i.ytimg.com/vi/gQH59rBSA-w/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=gQH59rBSA-w"
-  },
-  {
-    "id": "1wRYpPPAMmg",
-    "title": "เล่นผิดคนแล้วพี่! แก๊งคอลฯ มุกใหม่ปลอมเป็นนิติกรศาล โทรหลอกตำรวจ | 17 ธ.ค. 69 | ข่าวเช้าหัวเขียว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-17T00:05:52+00:00",
-    "view_count": 3171,
-    "thumbnail": "https://i.ytimg.com/vi/1wRYpPPAMmg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=1wRYpPPAMmg"
-  },
-  {
-    "id": "9_rFX1hjzKY",
-    "title": "🔴 ถ่ายทอดสด : พระราชพิธีเก็บพระบรมอัฐิ พระบรมราชชนนีพันปีหลวง | 17 ธ.ค. 69",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-14T09:17:08+00:00",
-    "view_count": 3133,
-    "thumbnail": "https://i.ytimg.com/vi/9_rFX1hjzKY/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=9_rFX1hjzKY"
-  },
-  {
-    "id": "UDdisTIy9F4",
-    "title": "ชาวคะฉิ่น เล่าความรู้สึกเมื่อครั้งรับเสด็จ “สมเด็จพระพันปีหลวง”",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T12:00:57+00:00",
-    "view_count": 2852,
-    "thumbnail": "https://i.ytimg.com/vi/UDdisTIy9F4/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=UDdisTIy9F4"
-  },
-  {
-    "id": "kCTq1y2GcS8",
-    "title": "เฉียดตายกลางเมือง! พ่อจูงลูกเดินริมถนน จู่ๆ ทางเท้ายุบตัวลึก 2 เมตร | 17 ธ.ค. 69 | ข่าวเช้าหัวเขียว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-16T23:57:23+00:00",
-    "view_count": 2644,
-    "thumbnail": "https://i.ytimg.com/vi/kCTq1y2GcS8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=kCTq1y2GcS8"
-  },
-  {
-    "id": "sJZ3F_adeQc",
-    "title": "พสกนิกรจับจองที่ก่อนวันงานถวายพระเพลิงพระบรมศพ - BBC News ไทย",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-15T16:13:08+00:00",
-    "view_count": 2621,
-    "thumbnail": "https://i.ytimg.com/vi/sJZ3F_adeQc/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=sJZ3F_adeQc"
-  },
-  {
-    "id": "5jTb6bbGmjg",
-    "title": "China : ใหญ่อันดับ 1 ของโลก! สวนสนุกน้ำแข็ง \"ฮาร์บิน\" เปิดแล้ว   | PPTV News | 16 ธ.ค.69",
-    "channel": "PPTV",
-    "published_at": "2026-12-16T09:52:55+00:00",
-    "view_count": 2540,
-    "thumbnail": "https://i.ytimg.com/vi/5jTb6bbGmjg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=5jTb6bbGmjg"
-  },
-  {
-    "id": "ZqhIdZiu3Ns",
-    "title": "[Live] 07.30 น. พระราชพิธีเก็บ-อัญเชิญพระบรมอัฐิและพระบรมราชสรีรางคาร | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T07:12:55+00:00",
-    "view_count": 2368,
-    "thumbnail": "https://i.ytimg.com/vi/ZqhIdZiu3Ns/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=ZqhIdZiu3Ns"
-  },
-  {
-    "id": "knJg2EQSDsE",
-    "title": "เปิดลวดลายประดับผนังภายในพระเมรุมาศ ‘สมเด็จพระพันปีหลวง’ ก่อนประชาชนได้เห็น - BBC News ไทย #bbcthai",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-16T08:01:32+00:00",
-    "view_count": 2253,
-    "thumbnail": "https://i.ytimg.com/vi/knJg2EQSDsE/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=knJg2EQSDsE"
-  },
-  {
-    "id": "0CYhl9SjA-s",
-    "title": "เชียงใหม่จัดแสดงโขน-มหรสพ ในงานพระราชพิธีถวายพระเพลิงพระบรมศพฯ",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T10:44:48+00:00",
-    "view_count": 2142,
-    "thumbnail": "https://i.ytimg.com/vi/0CYhl9SjA-s/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=0CYhl9SjA-s"
-  },
-  {
-    "id": "TYteEZMKUwk",
-    "title": "เรื่องเล่าจากคนเบื้องหลังโขนพระราชทาน สืบสานงานสมเด็จพระพันปีหลวง - BBC News ไทย",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-15T13:17:35+00:00",
-    "view_count": 2141,
-    "thumbnail": "https://i.ytimg.com/vi/TYteEZMKUwk/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=TYteEZMKUwk"
-  },
-  {
-    "id": "5Ax9m2vT8F8",
-    "title": "รุ่งอรุณแห่งความอาลัย แสงแรกแห่งวัน ด้วยความสำนึกในพระมหากรุณาธิคุณอันหาที่สุดมิได้",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T02:38:37+00:00",
-    "view_count": 1849,
-    "thumbnail": "https://i.ytimg.com/vi/5Ax9m2vT8F8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=5Ax9m2vT8F8"
-  },
-  {
-    "id": "lbE2kPAmYa0",
-    "title": "กรมศิลปากร จัดทำ E-Book “สู่สรวงทิพยาลัย” บันทึกความวิจิตร พระราชพิธีถวายพระเพลิงพระบรมศพ",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-16T00:30:02+00:00",
-    "view_count": 1612,
-    "thumbnail": "https://i.ytimg.com/vi/lbE2kPAmYa0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=lbE2kPAmYa0"
-  },
-  {
-    "id": "5MPmcJ89dxc",
-    "title": "คลี่ปมตายสยอง  โครงกระดูกยัดกระสอบ ฝังดินทิ้งหลังวัด| 16 ธ.ค. 69| ไทยรัฐขยี้ข่าว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-16T23:00:36+00:00",
-    "view_count": 1589,
-    "thumbnail": "https://i.ytimg.com/vi/5MPmcJ89dxc/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=5MPmcJ89dxc"
-  },
-  {
-    "id": "qUHETv8s2Cg",
-    "title": "ชาวปทุมธานีทยอยถวายดอกไม้จันทน์ ณ วัดชินวรารามวรวิหาร",
-    "channel": "MCOT",
-    "published_at": "2026-12-16T08:36:28+00:00",
-    "view_count": 1554,
-    "thumbnail": "https://i.ytimg.com/vi/qUHETv8s2Cg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=qUHETv8s2Cg"
-  },
-  {
-    "id": "-XMfJ4ZSWrg",
-    "title": "ช็อกทั้งหาดกะรน! รถโม่ปูนเบรกแตกพุ่งชนร้านอาหารดัง | 17 ธ.ค. 69 | ห้องข่าวหัวเขียว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-16T23:28:44+00:00",
-    "view_count": 1454,
-    "thumbnail": "https://i.ytimg.com/vi/-XMfJ4ZSWrg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=-XMfJ4ZSWrg"
-  },
-  {
-    "id": "ks3Pml7VLDY",
-    "title": "อุตุฯ ยัน \"หนาว\" เต็มแมกซ์ ลดฮวบ 6°C หลัง 20 ธ.ค.นี้ l TNN ข่าวเช้า l 17-12-2026",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:07:52+00:00",
-    "view_count": 1073,
-    "thumbnail": "https://i.ytimg.com/vi/ks3Pml7VLDY/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=ks3Pml7VLDY"
-  },
-  {
-    "id": "WFDWtoU3iH8",
-    "title": "Live: เก็บพระบรมอัฐิ ณ พระเมรุมาศ \"พระพันปีหลวง\" | 17 ธ.ค. 2569",
-    "channel": "TNN",
-    "published_at": "2026-12-16T23:48:56+00:00",
-    "view_count": 1035,
-    "thumbnail": "https://i.ytimg.com/vi/WFDWtoU3iH8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=WFDWtoU3iH8"
-  },
-  {
-    "id": "Ai_rgwuPO1g",
-    "title": "โกงชัดขนาดนี้! กกต.ยังทำเป็นไร้เดียงสา | คลุกวงใน ถามตรง ถามจริง HIGHLIGHT",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-16T23:00:16+00:00",
-    "view_count": 843,
-    "thumbnail": "https://i.ytimg.com/vi/Ai_rgwuPO1g/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=Ai_rgwuPO1g"
-  },
-  {
     "id": "1dqIJxNL4N8",
     "title": "[ถ่ายทอดสด] พระราชพิธีเก็บพระบรมอัฐิ สมเด็จพระบรมราชชนนีพันปีหลวง | ๑๗ ธันวาคม ๒๕๖๙",
     "channel": "MCOT",
-    "published_at": "2026-12-17T00:20:29+00:00",
-    "view_count": 783,
+    "published_at": "2026-12-17T04:28:26+00:00",
+    "view_count": 48901,
     "thumbnail": "https://i.ytimg.com/vi/1dqIJxNL4N8/hqdefault.jpg",
     "url": "https://www.youtube.com/watch?v=1dqIJxNL4N8"
   },
   {
-    "id": "e9jMIcYGgMk",
-    "title": "สวีเดนลั่นระฆัง 1 ชั่วโมง ถวายพระเกียรติส่งเสด็จพระพันปีหลวง | ข่าวอรุณอมรินทร์ | 17/12/69",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-17T00:37:58+00:00",
-    "view_count": 756,
-    "thumbnail": "https://i.ytimg.com/vi/e9jMIcYGgMk/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=e9jMIcYGgMk"
-  },
-  {
-    "id": "UilKmtb2_KE",
-    "title": "น้อมส่งเสด็จสู่สวรรคาลัย ด้วยสำนึกในพระมหากรุณาธิคุณอย่างหาที่สุดมิได้",
+    "id": "DrQKIfHRF58",
+    "title": "ในหลวง-พระราชินี ถวายพระเพลิงพระบรมศพสมเด็จพระพันปีหลวง",
     "channel": "MCOT",
-    "published_at": "2026-12-16T17:02:46+00:00",
-    "view_count": 722,
-    "thumbnail": "https://i.ytimg.com/vi/UilKmtb2_KE/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=UilKmtb2_KE"
+    "published_at": "2026-12-17T03:08:31+00:00",
+    "view_count": 29086,
+    "thumbnail": "https://i.ytimg.com/vi/DrQKIfHRF58/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=DrQKIfHRF58"
   },
   {
-    "id": "oKF_9PUZDPU",
-    "title": "ประมวลบรรยากาศ พสกนิกรทุกหมู่เหล่า ร่วมถวายดอกไม้จันทน์ | วันใหม่ ไทยพีบีเอส | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-17T00:11:04+00:00",
-    "view_count": 648,
-    "thumbnail": "https://i.ytimg.com/vi/oKF_9PUZDPU/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=oKF_9PUZDPU"
+    "id": "m5yT_fWvzaA",
+    "title": "พระบาทสมเด็จพระเจ้าอยู่หัว และพระบรมวงศานุวงศ์ เสด็จฯ ในพระราชพิธีเก็บพระบรมอัฐิและอัญเชิญพระบรมอัฐิ",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T03:27:35+00:00",
+    "view_count": 4849,
+    "thumbnail": "https://i.ytimg.com/vi/m5yT_fWvzaA/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=m5yT_fWvzaA"
   },
   {
-    "id": "9sBrZH5wEZw",
-    "title": "เมื่อคนรุ่นใหม่ เปิดใจดูโขน #bbcthai",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-15T04:21:44+00:00",
-    "view_count": 629,
-    "thumbnail": "https://i.ytimg.com/vi/9sBrZH5wEZw/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=9sBrZH5wEZw"
+    "id": "RDaeNZzg4q0",
+    "title": "ในหลวง-พระราชินี เสด็จพระราชดำเนินไปในการพิธีเก็บพระบรมอัฐิ",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T05:36:50+00:00",
+    "view_count": 4730,
+    "thumbnail": "https://i.ytimg.com/vi/RDaeNZzg4q0/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=RDaeNZzg4q0"
   },
   {
-    "id": "l26UCXLVJdI",
-    "title": "[Live] 7.30 a.m. Collecting the Royal Relics and Ashes | Dec. 17, 2026",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T07:17:10+00:00",
-    "view_count": 590,
-    "thumbnail": "https://i.ytimg.com/vi/l26UCXLVJdI/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=l26UCXLVJdI"
+    "id": "52X1Ma4N__U",
+    "title": "ถวายพระเกียรติยศสูงสุด พระราชพิธีถวายพระเพลิงพระบรมศพสมเด็จพระพันปีหลวง",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T03:18:04+00:00",
+    "view_count": 4441,
+    "thumbnail": "https://i.ytimg.com/vi/52X1Ma4N__U/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=52X1Ma4N__U"
   },
   {
-    "id": "LcuvQy9BspQ",
-    "title": "ทุกชีวิตมีค่าเสมอ! พี่ชาวประมงใจหล่อ ช่วย 'เต่าทะเลยักษ์' ติดอวน | 17 ธ.ค. 69 | ข่าวเช้าหัวเขียว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-17T00:15:05+00:00",
-    "view_count": 572,
-    "thumbnail": "https://i.ytimg.com/vi/LcuvQy9BspQ/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=LcuvQy9BspQ"
+    "id": "bvAPANlbi6U",
+    "title": "พระราชพิธีเก็บพระบรมอัฐิและอัญเชิญพระบรมอัฐิ-พระบรมราชสรีรางคาร เข้าสู่พระบรมมหาราชวัง",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T03:39:32+00:00",
+    "view_count": 2908,
+    "thumbnail": "https://i.ytimg.com/vi/bvAPANlbi6U/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=bvAPANlbi6U"
   },
   {
-    "id": "TIlkJD36DGc",
-    "title": "ร้อนแค่ไหนก็แพ้น้ำใจ! หนุ่มหยิบร่มยื่นให้ลุงกับเด็กกลางแดดเปรี้ยง | 17 ธ.ค. 69 | ห้องข่าวหัวเขียว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-16T23:21:04+00:00",
-    "view_count": 518,
-    "thumbnail": "https://i.ytimg.com/vi/TIlkJD36DGc/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=TIlkJD36DGc"
+    "id": "1RDdK-9rD6E",
+    "title": "พระบาทสมเด็จพระเจ้าอยู่หัวบำเพ็ญพระราชกุศลพระโกศพระบรมอัฐิ ณ พระที่นั่งทรงธรรม",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T04:27:08+00:00",
+    "view_count": 1178,
+    "thumbnail": "https://i.ytimg.com/vi/1RDdK-9rD6E/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=1RDdK-9rD6E"
   },
   {
-    "id": "vEBmF44jVd4",
-    "title": "ตำรวจอินเดียงมหาทองคำที่ถูกขโมยมา - BBC News ไทย",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-15T09:30:10+00:00",
-    "view_count": 488,
-    "thumbnail": "https://i.ytimg.com/vi/vEBmF44jVd4/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=vEBmF44jVd4"
+    "id": "40uJENNpeDs",
+    "title": "Live! #InsightInvestor | 17 ธ.ค.69",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T06:52:50+00:00",
+    "view_count": 290,
+    "thumbnail": "https://i.ytimg.com/vi/40uJENNpeDs/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=40uJENNpeDs"
   },
   {
-    "id": "zM01lAkJuEI",
-    "title": "บาปบุญไม่กลัวแล้วมั้ง! โจรใจกล้าบุกวัด ฉก 'ม้า-สิงห์-ช้าง' หน้าศาล | 17 ธ.ค. 69 | ข่าวเช้าหัวเขียว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-17T00:25:47+00:00",
-    "view_count": 487,
-    "thumbnail": "https://i.ytimg.com/vi/zM01lAkJuEI/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=zM01lAkJuEI"
+    "id": "pjYAX9NaD6I",
+    "title": "แสดงด้วยใจถวายพระพันปี มหสพสมโภช 3 เวที",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T03:16:25+00:00",
+    "view_count": 247,
+    "thumbnail": "https://i.ytimg.com/vi/pjYAX9NaD6I/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=pjYAX9NaD6I"
   },
   {
-    "id": "UjZi9iLwB3A",
-    "title": "พิธีสวดพระพุทธมนต์ เผาดอกไม้จันทน์ | 17 ธ.ค. 69 | ห้องข่าวหัวเขียว",
-    "channel": "ไทยรัฐ",
-    "published_at": "2026-12-16T23:17:25+00:00",
-    "view_count": 413,
-    "thumbnail": "https://i.ytimg.com/vi/UjZi9iLwB3A/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=UjZi9iLwB3A"
+    "id": "ItRG4qYDxpY",
+    "title": "ชาวไทยสุดอาลัยถวายดอกไม้จันทน์",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T03:32:50+00:00",
+    "view_count": 232,
+    "thumbnail": "https://i.ytimg.com/vi/ItRG4qYDxpY/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=ItRG4qYDxpY"
   },
   {
-    "id": "ZA3pYI30_WQ",
-    "title": "“พยากรณ์อากาศ” 17 ธ.ค. 69 “ลมหนาว” กลับมาส่งท้ายปี l TNN EARTH l 17-12-2026",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:34:21+00:00",
-    "view_count": 360,
-    "thumbnail": "https://i.ytimg.com/vi/ZA3pYI30_WQ/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=ZA3pYI30_WQ"
+    "id": "7ipk7noO_Bs",
+    "title": "หนาวระลอกใหม่ 20-24 ธ.ค. ลากยาวถึงต้น ม.ค.ปีหน้า",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T06:36:26+00:00",
+    "view_count": 139,
+    "thumbnail": "https://i.ytimg.com/vi/7ipk7noO_Bs/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=7ipk7noO_Bs"
   },
   {
-    "id": "wThYDHhRJUg",
-    "title": "ประชาชนเนืองแน่น ชมการแสดงมหรสพสมโภช | วันใหม่ ไทยพีบีเอส | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-17T00:02:03+00:00",
-    "view_count": 359,
-    "thumbnail": "https://i.ytimg.com/vi/wThYDHhRJUg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=wThYDHhRJUg"
+    "id": "x-bAB2CQ8zs",
+    "title": "ประชาชนปักหลักสนามหลวง น้อมส่ง \"สมเด็จพระพันปีหลวง\"",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T06:07:10+00:00",
+    "view_count": 36,
+    "thumbnail": "https://i.ytimg.com/vi/x-bAB2CQ8zs/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=x-bAB2CQ8zs"
   },
   {
-    "id": "RbPApV08AX0",
-    "title": "หุ้น-ทอง โอกาสซื้อสุดท้าย ปี 2569 ? I WEALTH LIVE 17 ธันวาคม 2569",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:23:12+00:00",
-    "view_count": 343,
-    "thumbnail": "https://i.ytimg.com/vi/RbPApV08AX0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=RbPApV08AX0"
+    "id": "RpeSLkbDds4",
+    "title": "อสมท ร่วมพิธีเผาดอกไม้จันทน์ น้อมส่งเสด็จสู่สวรรคาลัย",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T05:56:56+00:00",
+    "view_count": 36,
+    "thumbnail": "https://i.ytimg.com/vi/RpeSLkbDds4/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=RpeSLkbDds4"
   },
   {
-    "id": "3dAea9Iv2HQ",
-    "title": "ขบวนเรือคายัควันนักบุญลูเซียในเดนมาร์ก - BBC News ไทย",
-    "channel": "BBC News ไทย",
-    "published_at": "2026-12-15T11:30:00+00:00",
-    "view_count": 222,
-    "thumbnail": "https://i.ytimg.com/vi/3dAea9Iv2HQ/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=3dAea9Iv2HQ"
+    "id": "FgXIEYAmWyE",
+    "title": "อัญเชิญเถ้าดอกไม้จันทน์บำเพ็ญกุศล ก่อนขึ้นสู่เรือหลวงนราธิวาส",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T05:46:20+00:00",
+    "view_count": 32,
+    "thumbnail": "https://i.ytimg.com/vi/FgXIEYAmWyE/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=FgXIEYAmWyE"
   },
   {
-    "id": "mAaE-QK8iO4",
-    "title": "ยิงขีปนาวุธถล่ม \"กรุงเคียฟ\" สิ้นสุดแลกตัวนักโทษครั้งใหญ่ l TNN ข่าวเช้า l 17-12-2026",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:35:36+00:00",
-    "view_count": 148,
-    "thumbnail": "https://i.ytimg.com/vi/mAaE-QK8iO4/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=mAaE-QK8iO4"
-  },
-  {
-    "id": "0QO6v4av308",
-    "title": "อิสราเอลยิงปืนใหญ่พลาดถูกกองกำลัง UN เสียชีวิต 4 คน | วันใหม่ ไทยพีบีเอส | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-17T00:35:24+00:00",
-    "view_count": 91,
-    "thumbnail": "https://i.ytimg.com/vi/0QO6v4av308/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=0QO6v4av308"
-  },
-  {
-    "id": "HbtTcYKO6kk",
-    "title": "Nvidia ให้เครดิต Amazon 364 วันจ่ายค่าชิป  | ย่อโลกเศรษฐกิจ 17 ธ.ค. 69",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:37:52+00:00",
-    "view_count": 12,
-    "thumbnail": "https://i.ytimg.com/vi/HbtTcYKO6kk/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=HbtTcYKO6kk"
-  },
-  {
-    "id": "gS_mU5uScGQ",
-    "title": "ดีลประวัติศาสตร์ \"EU-อินเดีย\" ลงนาม FTA ลดภาษีนำเข้า 99% l TNN ข่าวเช้า l 17-12-2026",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:40:45+00:00",
-    "view_count": 9,
-    "thumbnail": "https://i.ytimg.com/vi/gS_mU5uScGQ/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=gS_mU5uScGQ"
-  },
-  {
-    "id": "A6apdb027SM",
-    "title": "หนาวเต็มแมกซ์ อุตุฯ โพสต์ยืนยัน กทม.เจอแน่ลด 5 °C l TNN ข่าวเช้า l 17-12-2026",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:41:35+00:00",
-    "view_count": 8,
-    "thumbnail": "https://i.ytimg.com/vi/A6apdb027SM/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=A6apdb027SM"
-  },
-  {
-    "id": "YmX9PDdFk5s",
-    "title": "เกาหลีใต้จ้างงานชะลอตัวสุดในรอบ 5 เดือน  | ย่อโลกเศรษฐกิจ 17 ธ.ค. 69",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:37:50+00:00",
-    "view_count": 8,
-    "thumbnail": "https://i.ytimg.com/vi/YmX9PDdFk5s/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=YmX9PDdFk5s"
-  },
-  {
-    "id": "hYOf8CDJqUY",
-    "title": "ETDA ย้ำแพลตฟอร์มต้องฟังเสียงผู้ใช้ก่อน  | ย่อโลกเศรษฐกิจ 17 ธ.ค. 69",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:37:57+00:00",
-    "view_count": 6,
-    "thumbnail": "https://i.ytimg.com/vi/hYOf8CDJqUY/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=hYOf8CDJqUY"
-  },
-  {
-    "id": "n26YEYewfec",
-    "title": "3 ทีม \"หมากล้อมไทย\" พร้อมสู้ศึกเวทีนานาชาติ l TNN ข่าวเช้า l 17-12-2026",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:36:25+00:00",
-    "view_count": 6,
-    "thumbnail": "https://i.ytimg.com/vi/n26YEYewfec/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=n26YEYewfec"
-  },
-  {
-    "id": "cmW74h5afEg",
-    "title": "\"แคนาดา\" แนะสำรองเงินสด - ห้างฯ \"ออสเตรเลีย\" โดนโจมตีไซเบอร์ l TNN ข่าวเช้า l 17-12-2026",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:43:15+00:00",
-    "view_count": 5,
-    "thumbnail": "https://i.ytimg.com/vi/cmW74h5afEg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=cmW74h5afEg"
-  },
-  {
-    "id": "wN1IvYZ_zYs",
-    "title": "ส.อ.ท.ถก “เอกนัฏ” ชี้แบกค่าไฟไม่ไหว  | ย่อโลกเศรษฐกิจ 17 ธ.ค. 69",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:37:54+00:00",
-    "view_count": 4,
-    "thumbnail": "https://i.ytimg.com/vi/wN1IvYZ_zYs/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=wN1IvYZ_zYs"
-  },
-  {
-    "id": "Pqr2ZqwwZPg",
-    "title": "จ่อถล่มอิหร่านรอบใหม่ สหรัฐฯ-อิสราเอล ถกแผนเตหะรานชิงลงมือก่อน l TNN ข่าวเช้า l 17-12-2026",
-    "channel": "TNN",
-    "published_at": "2026-12-17T00:43:19+00:00",
-    "view_count": 1,
-    "thumbnail": "https://i.ytimg.com/vi/Pqr2ZqwwZPg/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=Pqr2ZqwwZPg"
-  },
-  {
-    "id": "SXhYB3pX_ys",
-    "title": "จีนเผชิญหน้าหิมะตกหนัก เตือนอุณหภูมิลดฮวบ | ข่าวอรุณอมรินทร์ | 17/12/69",
-    "channel": "อมรินทร์",
-    "published_at": "2026-12-17T00:45:35+00:00",
+    "id": "Z3nEhHHfhIM",
+    "title": "Live! #InsightInvestor | 17 ธ.ค.69",
+    "channel": "MCOT",
+    "published_at": "2026-12-17T06:48:14+00:00",
     "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/SXhYB3pX_ys/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=SXhYB3pX_ys"
-  },
-  {
-    "id": "QbsXgxIes8E",
-    "title": "ถ่ายทอดสดพระราชพิธีเก็บพระอัฐิ \"สมเด็จพระพันปีหลวง\"",
-    "channel": "PPTV",
-    "published_at": "2026-12-17T00:37:58+00:00",
-    "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/QbsXgxIes8E/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=QbsXgxIes8E"
-  },
-  {
-    "id": "T7i0SOIrISw",
-    "title": "🔴LIVE : พสกนิกรหลั่งไหลร่วมพิธีเก็บพระบรมอัฐิ “พระพันปีหลวง” | Live Report | 17 ธ.ค. 69",
-    "channel": "PPTV",
-    "published_at": "2026-12-17T00:29:22+00:00",
-    "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/T7i0SOIrISw/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=T7i0SOIrISw"
-  },
-  {
-    "id": "JVDfx3iYjAU",
-    "title": "🔴[Live] สถานีประชาชน | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T22:00:23+00:00",
-    "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/JVDfx3iYjAU/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=JVDfx3iYjAU"
-  },
-  {
-    "id": "MjbHfFNO5m0",
-    "title": "🔴[Live] จับตารอบทิศ | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T21:58:36+00:00",
-    "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/MjbHfFNO5m0/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=MjbHfFNO5m0"
-  },
-  {
-    "id": "LT4SOPxGIHM",
-    "title": "🔴[Live] ตรงประเด็น | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T21:56:52+00:00",
-    "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/LT4SOPxGIHM/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=LT4SOPxGIHM"
-  },
-  {
-    "id": "d7cQdtmtaD8",
-    "title": "🔴[Live] จับตาสถานการณ์ | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T21:55:18+00:00",
-    "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/d7cQdtmtaD8/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=d7cQdtmtaD8"
-  },
-  {
-    "id": "IRmYeIfTc0Q",
-    "title": "🔴[Live] ประจักษ์จับประเด็น | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T21:53:57+00:00",
-    "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/IRmYeIfTc0Q/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=IRmYeIfTc0Q"
-  },
-  {
-    "id": "5XXlvAixN_4",
-    "title": "🔴[Live] ไม่ตกข่าว | 17 ธ.ค. 69",
-    "channel": "Thai PBS",
-    "published_at": "2026-12-16T21:52:21+00:00",
-    "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/5XXlvAixN_4/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=5XXlvAixN_4"
-  },
-  {
-    "id": "QZUPKJR92iQ",
-    "title": "ถ่ายทอดสด ขันข่าวเช้าตรู่ (ช่วงที่2) วันที่ 16 ธันวาคม 2569",
-    "channel": "ครอบครัวข่าว 3",
-    "published_at": "2026-12-15T22:59:23+00:00",
-    "view_count": 0,
-    "thumbnail": "https://i.ytimg.com/vi/QZUPKJR92iQ/hqdefault.jpg",
-    "url": "https://www.youtube.com/watch?v=QZUPKJR92iQ"
+    "thumbnail": "https://i.ytimg.com/vi/Z3nEhHHfhIM/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=Z3nEhHHfhIM"
   }
 ]
