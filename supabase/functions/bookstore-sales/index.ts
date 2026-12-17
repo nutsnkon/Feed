@@ -198,6 +198,40 @@ async function gmailSend(creds:{sender:string;access_token:string},to:string,sub
   if(typeof data.id!=='string')fail(503,'mail_uncertain');
   return data.id;
 }
+async function deliverSale(id:string,creds:Awaited<ReturnType<typeof gmailToken>>) {
+      const order=await one(id,'state,email,title,pdf_path,pdf_size,approved_at');
+      if(!order||order.state!=='approved')fail(409,'stale');
+      const signed=await sign(pdfs,order.pdf_path);
+      let pdf:Uint8Array|undefined;
+      // Small books are attached. Large books use the same private download link.
+      if(order.pdf_size<=8*1024*1024){
+        const res=await timed(signed,{},15000);
+        if(!res.ok)fail(503,'file_missing');
+        const buffer=await res.arrayBuffer();
+        if(buffer.byteLength!==Number(order.pdf_size))fail(503,'file_missing');
+        pdf=new Uint8Array(buffer);
+      }
+      if(!await patch(id,'approved',{state:'sending'}))fail(409,'stale');
+      const link=front+'/Feed/book-download.html#'+id+'.'+await mac('download:'+id);
+      const content='ขอบคุณที่อุดหนุน KhaoFeed Books\r\n\r\nหนังสือ: '+order.title+'\r\nเลขคำสั่งซื้อ: '+id+'\r\n\r\n'+(pdf?'แนบไฟล์ PDF มาในอีเมลนี้แล้ว หรือใช้ลิงก์ด้านล่างได้':'ดาวน์โหลดไฟล์ PDF แบบส่วนตัวจากลิงก์ด้านล่าง')+' (14 วันหลังยืนยันยอด)\r\n'+link+'\r\n\r\nKhaoFeed Books';
+      try {
+        const messageId=await gmailSend(creds,order.email,'KhaoFeed Books: หนังสือ PDF ของคุณ',content,id,pdf);
+        let saved=false;
+        for(let attempt=0;attempt<3&&!saved;attempt++){
+          try{saved=await patch(id,'sending',{state:'sent',sent_at:new Date().toISOString(),gmail_message_id:messageId});}catch{}
+          if(!saved)await sleep(300);
+        }
+        if(!saved)fail(503,'mail_uncertain');
+        return {sent:true};
+      } catch(e) {
+        if(e instanceof Fault&&e.code==='mail_rejected'){
+          await patch(id,'sending',{state:'approved'});
+          throw e;
+        }
+        // Never auto-resend an ambiguous Gmail submission.
+        fail(503,'mail_uncertain');
+      }
+}
 const titleFile=(t:string)=>t.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,100)+'.pdf';
 Deno.serve(async(req:Request)=>{
   const origin=req.headers.get('origin');
@@ -273,6 +307,34 @@ Deno.serve(async(req:Request)=>{
       if(!order?.approved_at||Date.now()-Date.parse(order.approved_at)>14*86400000)fail(404,'expired');
       return reply({url:await sign(pdfs,order.pdf_path,titleFile(order.title))});
     }
+    if(action==='auto-slip'||action==='auto-hold'||action==='auto-send'){
+      if(origin!==null)fail(403,'forbidden');
+      const autoId=getId(data.id);
+      const tokenHash=await hash(bytes.encode(getProof(data.proof)));
+      const [settings]=await sql(route(config,{singleton:'eq.true',select:'enabled,auto_slip_enabled,test_accepted_at'}));
+      if(!settings?.enabled||!settings?.auto_slip_enabled||!settings?.test_accepted_at)fail(409,'paused');
+      const match=await one(autoId,'slip_path,price_satang',{
+        state:'eq.pending',auto_slip_result:'is.null',auto_slip_claim_hash:'eq.'+tokenHash,
+        auto_slip_claim_until:'gte.'+new Date().toISOString()
+      });
+      if(!match?.slip_path)fail(404,'stale');
+      if(action==='auto-slip')return reply({url:await sign(slips,match.slip_path),price:match.price_satang});
+      let reason=action==='auto-hold'&&typeof data.reason==='string'?data.reason:null;
+      if(action==='auto-hold'&&!reason)fail(400,'invalid');
+      const amount=Number.isInteger(data.amount)&&data.amount>0&&data.amount<=99999999?data.amount:null;
+      const recipient=typeof data.recipient==='string'&&data.recipient.length<=120?data.recipient.normalize('NFC').trim().replace(/\s+/g,' '):null;
+      const ref=typeof data.ref==='string'&&data.ref.length<=80?data.ref.normalize('NFKC').toUpperCase().replace(/[\s-]/g,''):null;
+      let creds:Awaited<ReturnType<typeof gmailToken>>|undefined;
+      if(action==='auto-send'&&amount===match.price_satang&&recipient==='ชัชวาล มังคละ'&&ref&&/^[A-Z0-9]{5,64}$/.test(ref)){
+        try{creds=await gmailToken();}catch{reason='mail';}
+      }
+      const outcome=await sql(route('rpc/kf_book_auto_resolve'),'POST',{
+        p_id:autoId,p_hash:tokenHash,p_amount:amount,p_recipient:recipient,p_ref:ref,p_hold:reason
+      });
+      if(typeof outcome==='string'&&outcome.startsWith('hold:'))return reply({held:outcome.slice(5)});
+      if(outcome!=='approved'||!creds)fail(409,'stale');
+      return reply(await deliverSale(autoId,creds));
+    }
     if(origin!==owner && origin!==null)fail(403,'forbidden');
     const user=await admin(req);
     if(action==='mail_connect'){
@@ -280,9 +342,19 @@ Deno.serve(async(req:Request)=>{
       return reply({url:await mailboxStart()});
     }
     if(action==='list'){
-      const [settings]=await sql(mailboxRoute('enabled,test_accepted_at,gmail_connected_at'));
-      const items=await sql(route(orders,{select:'id,title,price_satang,email,state,submitted_at,approved_at,sent_at,bank_reference',state:'neq.awaiting_slip',order:'submitted_at.desc',limit:'100'}));
-      return reply({enabled:settings.enabled,testAcceptedAt:settings.test_accepted_at,gmailConnectedAt:settings.gmail_connected_at,items});
+      const [settings]=await sql(mailboxRoute('enabled,test_accepted_at,gmail_connected_at,auto_slip_enabled'));
+      const items=await sql(route(orders,{select:'id,title,price_satang,email,state,submitted_at,approved_at,sent_at,bank_reference,approval_basis,auto_slip_result',state:'neq.awaiting_slip',order:'submitted_at.desc',limit:'100'}));
+      return reply({enabled:settings.enabled,testAcceptedAt:settings.test_accepted_at,gmailConnectedAt:settings.gmail_connected_at,autoSlipEnabled:settings.auto_slip_enabled,items});
+    }
+    if(action==='auto_toggle'){
+      if(typeof data.enabled!=='boolean')fail(400,'invalid');
+      if(data.enabled){
+        const [settings]=await sql(settingsPath);
+        if(!settings?.test_accepted_at)fail(409,'test_required');
+        await gmailToken();
+      }
+      await sql(mailboxRoute('singleton'),'PATCH',{auto_slip_enabled:data.enabled});
+      return reply({enabled:data.enabled});
     }
     if(action==='test'){
       if(typeof user.email!=='string'||user.email.length>254||!email.test(user.email))fail(400,'email');
@@ -319,40 +391,9 @@ Deno.serve(async(req:Request)=>{
       if(action==='approve'){
         const ref=typeof data.ref==='string'?data.ref.normalize('NFKC').toUpperCase().replace(/[\s-]/g,''):'';
         if(!/^[A-Z0-9]{5,64}$/.test(ref))fail(400,'reference');
-        if(!await patch(id,'pending',{state:'approved',bank_reference:ref,reviewer:user.id,approved_at:new Date().toISOString()}))fail(409,'stale');
+        if(!await patch(id,'pending',{state:'approved',bank_reference:ref,reviewer:user.id,approval_basis:'bank_verified',approved_at:new Date().toISOString()}))fail(409,'stale');
       }
-      const order=await one(id,'state,email,title,pdf_path,pdf_size,approved_at');
-      if(!order||order.state!=='approved')fail(409,'stale');
-      const signed=await sign(pdfs,order.pdf_path);
-      let pdf:Uint8Array|undefined;
-      // Small books are attached. Large books use the same private download link.
-      if(order.pdf_size<=8*1024*1024){
-        const res=await timed(signed,{},15000);
-        if(!res.ok)fail(503,'file_missing');
-        const buffer=await res.arrayBuffer();
-        if(buffer.byteLength!==Number(order.pdf_size))fail(503,'file_missing');
-        pdf=new Uint8Array(buffer);
-      }
-      if(!await patch(id,'approved',{state:'sending'}))fail(409,'stale');
-      const link=front+'/Feed/book-download.html#'+id+'.'+await mac('download:'+id);
-      const content='ขอบคุณที่อุดหนุน KhaoFeed Books\r\n\r\nหนังสือ: '+order.title+'\r\nเลขคำสั่งซื้อ: '+id+'\r\n\r\n'+(pdf?'แนบไฟล์ PDF มาในอีเมลนี้แล้ว หรือใช้ลิงก์ด้านล่างได้':'ดาวน์โหลดไฟล์ PDF แบบส่วนตัวจากลิงก์ด้านล่าง')+' (14 วันหลังยืนยันยอด)\r\n'+link+'\r\n\r\nKhaoFeed Books';
-      try {
-        const messageId=await gmailSend(creds,order.email,'KhaoFeed Books: หนังสือ PDF ของคุณ',content,id,pdf);
-        let saved=false;
-        for(let attempt=0;attempt<3&&!saved;attempt++){
-          try{saved=await patch(id,'sending',{state:'sent',sent_at:new Date().toISOString(),gmail_message_id:messageId});}catch{}
-          if(!saved)await sleep(300);
-        }
-        if(!saved)fail(503,'mail_uncertain');
-        return reply({sent:true});
-      } catch(e) {
-        if(e instanceof Fault&&e.code==='mail_rejected'){
-          await patch(id,'sending',{state:'approved'});
-          throw e;
-        }
-        // Never auto-resend an ambiguous Gmail submission.
-        fail(503,'mail_uncertain');
-      }
+      return reply(await deliverSale(id,creds));
     }
     fail(404,'invalid');
   }catch(e){
