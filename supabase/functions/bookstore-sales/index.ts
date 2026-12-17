@@ -90,14 +90,91 @@ async function sign(bucket:string,path:string,attachment?:string) {
   if(attachment)url.searchParams.set('download',attachment);
   return url.href;
 }
+const googleScope='https://www.googleapis.com/auth/gmail.send';
+const googleToken='https://oauth2.googleapis.com/token';
+const callbackURI=()=>root()+'/functions/v1/bookstore-sales/oauth-callback';
+const b64url=(a:Uint8Array)=>b64(a).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const from64=(v:string)=>Uint8Array.from(atob(v.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const rand=(size:number)=>b64url(crypto.getRandomValues(new Uint8Array(size)));
+async function gmailKey(){
+  const encoded=await mac('kf-bookstore-gmail:encryption-key:v1');
+  const key=Uint8Array.from(encoded.match(/../g)!, n=>parseInt(n,16));
+  return await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt','decrypt']);
+}
+async function sealGmail(value:string){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bytes.encode('kf-bookstore-gmail-v1')},await gmailKey(),bytes.encode(value));
+  return 'v1.'+b64url(iv)+'.'+b64url(new Uint8Array(ciphertext));
+}
+async function unsealGmail(stored:string) {
+  const [v,iv,encrypted]=stored.split('.');
+  if(v!=='v1'||!iv||!encrypted)fail(503,'mail_config');
+  try{
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(iv),additionalData:bytes.encode('kf-bookstore-gmail-v1')},await gmailKey(),from64(encrypted));
+    return new TextDecoder().decode(plain);
+  }catch{fail(503,'mail_config');}
+}
+function gmailClient() {
+  const get=(k:string)=>Deno.env.get(k)?.trim()||'';
+  const sender=get('GMAIL_SENDER'), client_id=get('GOOGLE_CLIENT_ID'), client_secret=get('GOOGLE_CLIENT_SECRET');
+  if(!client_id||!client_secret||!email.test(sender)||sender.length>254)fail(503,'mail_config');
+  return {sender,client_id,client_secret};
+}
+const mailboxRoute=(select:string,add:Record<string,string>={})=>route(config,{singleton:'eq.true',select,...add});
+const hasSendScope=(scope:unknown)=>typeof scope==='string'&&scope.split(/\s+/).some(s=>[googleScope,'https://mail.google.com/','https://www.googleapis.com/auth/gmail.modify','https://www.googleapis.com/auth/gmail.compose'].includes(s));
+async function mailboxStart() {
+  const {client_id,sender}=gmailClient();
+  const verifier=rand(48),state=rand(32);
+  const challenge=b64url(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes.encode(verifier))));
+  await sql(mailboxRoute('singleton'),'PATCH',{
+    gmail_oauth_state_hash:await hash(bytes.encode(state)),gmail_oauth_verifier:verifier,gmail_oauth_until:new Date(Date.now()+600000).toISOString()
+  });
+  const url=new URL('https://accounts.google.com/o/oauth2/v2/auth');
+  url.search=new URLSearchParams({client_id,redirect_uri:callbackURI(),response_type:'code',
+    scope:'openid email '+googleScope,state,code_challenge:challenge,code_challenge_method:'S256',access_type:'offline',
+    prompt:'consent',login_hint:sender}).toString();
+  return url.href;
+}
+async function mailboxFinish(params:URLSearchParams) {
+  const redirect=(status:string)=>{
+    const url=new URL('/',owner);url.searchParams.set('gmail',status);
+    return new Response(null,{status:303,headers:{Location:url.href,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
+  };
+  const code=params.get('code'),state=params.get('state');
+  if(!state||!/^[A-Za-z0-9_-]{43}$/.test(state))return redirect('invalid');
+  try{
+    const where={gmail_oauth_state_hash:'eq.'+await hash(bytes.encode(state)),gmail_oauth_until:'gt.'+new Date().toISOString()};
+    const [pending]=await sql(mailboxRoute('gmail_oauth_verifier',where));
+    if(!pending?.gmail_oauth_verifier)return redirect('expired');
+    const [claimed]=await sql(mailboxRoute('singleton',where),'PATCH',{gmail_oauth_state_hash:null,gmail_oauth_verifier:null,gmail_oauth_until:null});
+    if(!claimed)return redirect('expired');
+    if(params.has('error')||!code||code.length>4096)return redirect('declined');
+    const {sender,client_id,client_secret}=gmailClient();
+    const r=await timed(googleToken,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({client_id,client_secret,code,code_verifier:pending.gmail_oauth_verifier,grant_type:'authorization_code',redirect_uri:callbackURI()})});
+    if(!r.ok)return redirect('exchange');
+    const data=await r.json();
+    if(typeof data.access_token!=='string'||typeof data.refresh_token!=='string'||data.refresh_token.length>4096||!hasSendScope(data.scope))return redirect('permission');
+    const me=await timed('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:'Bearer '+data.access_token}});
+    if(!me.ok)return redirect('account');
+    const profile=await me.json();
+    if(profile.email_verified!==true||typeof profile.email!=='string'||profile.email.toLowerCase()!==sender.toLowerCase())return redirect('account');
+    await sql(mailboxRoute('singleton'),'PATCH',{
+      gmail_ciphertext:await sealGmail(data.refresh_token),gmail_connected_at:new Date().toISOString(),test_accepted_at:null,test_requested_at:null,enabled:false
+    });
+    return redirect('connected');
+  } catch {return redirect('error');}
+}
 async function gmailToken() {
-  const lookup=(s:string)=>Deno.env.get(s)||'';
-  const client_id=lookup('GOOGLE_CLIENT_ID'),client_secret=lookup('GOOGLE_CLIENT_SECRET'),refresh_token=lookup('GOOGLE_REFRESH_TOKEN'),sender=lookup('GMAIL_SENDER');
-  if(!client_id||!client_secret||!refresh_token||!email.test(sender)||sender.length>254)fail(503,'mail_config');
-  const result=await timed('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id,client_secret,refresh_token,grant_type:'refresh_token'})});
+  const {sender,client_id,client_secret}=gmailClient();
+  let refresh_token=Deno.env.get('GOOGLE_REFRESH_TOKEN')?.trim()||'';
+  const [stored]=await sql(mailboxRoute('gmail_ciphertext'));
+  if(typeof stored?.gmail_ciphertext==='string')refresh_token=await unsealGmail(stored.gmail_ciphertext)||'';
+  if(!refresh_token)fail(503,'mail_config');
+  const result=await timed(googleToken,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id,client_secret,refresh_token,grant_type:'refresh_token'})});
   if(!result.ok)fail(503,'mail_config');
   const {access_token,scope}=await result.json();
-  if(typeof access_token!=='string'||typeof scope!=='string'||!scope.split(' ').some((s:string)=>s==='https://www.googleapis.com/auth/gmail.send'||s==='https://mail.google.com/'||s==='https://www.googleapis.com/auth/gmail.modify'||s==='https://www.googleapis.com/auth/gmail.compose'))fail(503,'mail_config');
+  if(typeof access_token!=='string'||!hasSendScope(scope))fail(503,'mail_config');
   return {sender,access_token};
 }
 function b64(arr:Uint8Array) {
@@ -129,12 +206,14 @@ Deno.serve(async(req:Request)=>{
   try {
     if(origin && origin!==front && origin!==owner)fail(403,'forbidden');
     if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
+    const requestUrl=new URL(req.url);
+    if(req.method==='GET'&&requestUrl.pathname.endsWith('/bookstore-sales/oauth-callback'))return await mailboxFinish(requestUrl.searchParams);
     const apiKey=req.headers.get('apikey');
     let known:unknown[]=[];
     try{known=Object.values(JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS')||'{}'));}catch{}
     known.push(Deno.env.get('SUPABASE_ANON_KEY'));
     if(!apiKey||!known.some(k=>typeof k==='string'&&k===apiKey))fail(401,'forbidden');
-    const action=new URL(req.url).searchParams.get('action')||'';
+    const action=requestUrl.searchParams.get('action')||'';
     const settingsPath=route(config,{singleton:'eq.true',select:'enabled,test_accepted_at,test_requested_at'});
     if(action==='status'&&req.method==='GET'){
       const [settings]=await sql(settingsPath);
@@ -196,10 +275,14 @@ Deno.serve(async(req:Request)=>{
     }
     if(origin!==owner && origin!==null)fail(403,'forbidden');
     const user=await admin(req);
+    if(action==='mail_connect'){
+      if(origin!==owner)fail(403,'forbidden');
+      return reply({url:await mailboxStart()});
+    }
     if(action==='list'){
-      const [settings]=await sql(settingsPath);
+      const [settings]=await sql(mailboxRoute('enabled,test_accepted_at,gmail_connected_at'));
       const items=await sql(route(orders,{select:'id,title,price_satang,email,state,submitted_at,approved_at,sent_at,bank_reference',state:'neq.awaiting_slip',order:'submitted_at.desc',limit:'100'}));
-      return reply({enabled:settings.enabled,testAcceptedAt:settings.test_accepted_at,items});
+      return reply({enabled:settings.enabled,testAcceptedAt:settings.test_accepted_at,gmailConnectedAt:settings.gmail_connected_at,items});
     }
     if(action==='test'){
       if(typeof user.email!=='string'||user.email.length>254||!email.test(user.email))fail(400,'email');
