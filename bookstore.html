@@ -51,15 +51,52 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
 .demo-badge{white-space:nowrap;background:#fff1c2;color:#603c00;border:1px solid #c49232;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700;line-height:1.3}
 .live-description{overflow-wrap:anywhere;white-space:pre-wrap}.live-catalog-note{margin:.75rem 0}
 </style>
+<style>
+.demo-cart[hidden],#library[hidden]{display:none!important}
+#sale-modal{width:min(92vw,32rem);max-height:90dvh;overflow:auto}
+#sale-modal [hidden]{display:none!important}#sale-modal form{margin:1rem 0}
+#sale-modal input{max-width:100%}#sale-qr{display:table;margin:1rem auto;background:white;padding:16px;border-radius:12px}
+.sale-reference{overflow-wrap:anywhere}.sale-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<script defer src="./bookstore-sales.js?v=1"></script>
 </head>
 <body>
-<header><nav aria-label="เมนูร้านหนังสือ"><a class="brand" href="./bookstore.html"><span class="brandmark" aria-hidden="true">K</span><span>KhaoFeed Books<small>ร้านหนังสือดิจิทัล</small></span></a><span class="spacer"></span><a class="navlink" href="./">ฟีดข่าว</a><button class="outline" id="library">คลังของฉัน</button><button class="outline" id="themeToggle" aria-label="เปลี่ยนโหมดสี" title="เปลี่ยนโหมดสี">◐</button><button class="primary" id="account">เข้าสู่ระบบ</button><span class="demo-cart"><span class="demo-badge" id="demo-status">ทดลองเท่านั้น</span><button class="outline" id="cart" aria-describedby="demo-status demo-note">ตะกร้า <span id="count">0</span></button></span></nav></header>
+<header><nav aria-label="เมนูร้านหนังสือ"><a class="brand" href="./bookstore.html"><span class="brandmark" aria-hidden="true">K</span><span>KhaoFeed Books<small>ร้านหนังสือดิจิทัล</small></span></a><span class="spacer"></span><a class="navlink" href="./">ฟีดข่าว</a><button class="outline" id="library" hidden>คลังของฉัน</button><button class="outline" id="themeToggle" aria-label="เปลี่ยนโหมดสี" title="เปลี่ยนโหมดสี">◐</button><button class="primary" id="account">เข้าสู่ระบบ</button><span class="demo-cart" hidden><span class="demo-badge" id="demo-status">ทดลองเท่านั้น</span><button class="outline" id="cart" aria-describedby="demo-status demo-note">ตะกร้า <span id="count">0</span></button></span></nav></header>
 <main>
 <section class="hero"><div><div class="eyebrow">DIGITAL BOOKSTORE</div><h1>ร้านหนังสือออนไลน์</h1><p>เลือกอ่านหนังสือ PDF ที่เหมาะกับคุณ</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">เลือกดูหนังสือ ↓</button></div><div class="stack" aria-hidden="true"><div class="mini">✦</div><div class="mini">◈</div></div></section>
 <section id="catalog"><div class="section"><div><div class="tag">BOOK CATALOG</div><h2>หนังสือที่เผยแพร่</h2></div><input class="search" id="search" placeholder="ค้นหาชื่อหนังสือ"></div>
 <p class="note live-catalog-note" id="catalogStatus" role="status">กำลังโหลดรายการหนังสือ…</p><div class="grid" id="books"></div></section>
-<p class="note" id="demo-note">เล่มฟรีรับ PDF ได้เลย ไม่ต้องเข้าตะกร้าหรือชำระเงิน • เล่มมีราคายังไม่เปิดสั่งซื้อ</p>
+<div class="row" id="sale-resume" aria-label="คำสั่งซื้อในเบราว์เซอร์นี้"></div>
+<p class="note" id="demo-note">เล่มฟรีรับ PDF ได้ทันที · เล่มมีราคาชำระผ่านพร้อมเพย์เมื่อร้านเปิดรับคำสั่งซื้อ</p>
 </main>
+<dialog id="sale-modal" aria-labelledby="sale-title">
+<div class="row"><strong>สั่งซื้อหนังสือ PDF</strong><button id="sale-close" type="button" class="outline">ปิด</button></div>
+<h2 id="sale-title"></h2>
+<form id="sale-email-form">
+ <p>ยอดชำระ <strong id="sale-preview-total"></strong></p>
+ <label class="field">Gmail หรืออีเมลรับหนังสือ <input id="sale-email" type="email" maxlength="254" autocomplete="email" required placeholder="you@gmail.com"></label>
+ <div class="sale-trap" aria-hidden="true"><input id="sale-name" tabindex="-1" autocomplete="off"></div>
+ <p class="note">ร้านใช้อีเมลและสลิปเพื่อยืนยันคำสั่งซื้อและส่งหนังสือเท่านั้น ไม่ต้องกรอกข้อมูลบัตรหรือรหัสธนาคาร</p>
+ <button type="submit" class="primary">แสดง QR ชำระเงิน</button>
+</form>
+<div id="sale-slip-step" hidden>
+ <p>ยอดชำระ <strong id="sale-total"></strong></p>
+ <p id="sale-payment-tip" class="note"></p>
+ <div id="sale-qr-pay">
+  <div id="sale-qr" aria-label="QR พร้อมเพย์สำหรับยอดนี้"></div>
+  <p>ตรวจยอดและชื่อบัญชี <strong>ชัชวาล มังคละ</strong> ให้ตรงก่อนยืนยัน</p>
+  <button id="sale-save-qr" type="button" class="outline">บันทึกรูป QR</button>
+ </div>
+ <form id="sale-slip-form">
+  <label class="field">แนบสลิปที่โอนสำเร็จแล้ว <input id="sale-image" type="file" accept="image/jpeg,image/png" required></label>
+  <p class="note">JPG หรือ PNG ไม่เกิน 3 MB ร้านจะตรวจยอดก่อนส่ง PDF เข้าอีเมล</p>
+  <button type="submit" class="primary">ส่งสลิปให้ร้านตรวจ</button>
+ </form>
+ <button type="button" class="outline" id="sale-new" hidden>สร้างรายการใหม่ (ยังไม่ได้โอน)</button>
+ <p class="note sale-reference">เลขคำสั่งซื้อ <span id="sale-ref"></span></p>
+</div>
+<p id="sale-status" class="note" role="status" aria-live="polite"></p>
+</dialog>
 <dialog id="modal"><div id="content"></div><div class="row"><button class="outline" onclick="modal.close()">ปิด</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -89,7 +126,8 @@ function appendCatalogCard(row){
   status.setAttribute('role','status');
   button.addEventListener('click',()=>downloadFreeBook(row.id,button,status));
   card.append(button,status);
- }else card.append(make('p','ยังไม่เปิดสั่งซื้อ','note'));
+ }else if(window.KF_SALES)window.KF_SALES.purchaseCard(row,card);
+ else card.append(make('p','กำลังตรวจสถานะร้าน…','note'));
  el('books').append(card);
 }
 async function downloadFreeBook(id,button,status){
