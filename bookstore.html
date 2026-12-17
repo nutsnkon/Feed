@@ -56,9 +56,9 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
 #sale-modal{width:min(92vw,32rem);max-height:90dvh;overflow:auto}
 #sale-modal [hidden]{display:none!important}#sale-modal form{margin:1rem 0}
 #sale-modal input{max-width:100%}#sale-qr{display:table;margin:1rem auto;background:white;padding:16px;border-radius:12px}
-.sale-reference{overflow-wrap:anywhere}.sale-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sale-history{margin:0 0 1rem}.sale-history #sale-resume:not(:empty){margin-top:.5rem}.sale-history-card{border:1px solid #8899bb55;border-radius:12px;padding:12px;margin-top:12px}.sale-history-card p{margin:.35rem 0}.sale-reference{overflow-wrap:anywhere}.sale-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
-<script defer src="./bookstore-sales.js?v=1"></script>
+<script defer src="./bookstore-checkout.js?v=2"></script>
 </head>
 <body>
 <header><nav aria-label="เมนูร้านหนังสือ"><a class="brand" href="./bookstore.html"><span class="brandmark" aria-hidden="true">K</span><span>KhaoFeed Books<small>ร้านหนังสือดิจิทัล</small></span></a><span class="spacer"></span><a class="navlink" href="./">ฟีดข่าว</a><button class="outline" id="library" hidden>คลังของฉัน</button><button class="outline" id="themeToggle" aria-label="เปลี่ยนโหมดสี" title="เปลี่ยนโหมดสี">◐</button><button class="primary" id="account">เข้าสู่ระบบ</button><span class="demo-cart" hidden><span class="demo-badge" id="demo-status">ทดลองเท่านั้น</span><button class="outline" id="cart" aria-describedby="demo-status demo-note">ตะกร้า <span id="count">0</span></button></span></nav></header>
@@ -66,7 +66,10 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
 <section class="hero"><div><div class="eyebrow">DIGITAL BOOKSTORE</div><h1>ร้านหนังสือออนไลน์</h1><p>เลือกอ่านหนังสือ PDF ที่เหมาะกับคุณ</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">เลือกดูหนังสือ ↓</button></div><div class="stack" aria-hidden="true"><div class="mini">✦</div><div class="mini">◈</div></div></section>
 <section id="catalog"><div class="section"><div><div class="tag">BOOK CATALOG</div><h2>หนังสือที่เผยแพร่</h2></div><input class="search" id="search" placeholder="ค้นหาชื่อหนังสือ"></div>
 <p class="note live-catalog-note" id="catalogStatus" role="status">กำลังโหลดรายการหนังสือ…</p><div class="grid" id="books"></div></section>
-<div class="row" id="sale-resume" aria-label="คำสั่งซื้อในเบราว์เซอร์นี้"></div>
+<section class="sale-history" aria-label="คำสั่งซื้อ">
+  <div class="row"><button class="outline" id="sale-history-button" type="button">คำสั่งซื้อของฉัน</button></div>
+  <div class="row" id="sale-resume" aria-label="กลับไปแนบสลิป"></div>
+</section>
 <p class="note" id="demo-note">เล่มฟรีรับ PDF ได้ทันที · เล่มมีราคาชำระผ่านพร้อมเพย์เมื่อร้านเปิดรับคำสั่งซื้อ</p>
 </main>
 <dialog id="sale-modal" aria-labelledby="sale-title">
@@ -95,6 +98,7 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
  <button type="button" class="outline" id="sale-new" hidden>สร้างรายการใหม่ (ยังไม่ได้โอน)</button>
  <p class="note sale-reference">เลขคำสั่งซื้อ <span id="sale-ref"></span></p>
 </div>
+<p id="sale-storage-warning" class="note" hidden>เบราว์เซอร์นี้บันทึกรายการไม่ได้ ให้เปิดแท็บนี้ไว้จนส่งสลิปสำเร็จ และเก็บเลขคำสั่งซื้อ</p>
 <p id="sale-status" class="note" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="modal"><div id="content"></div><div class="row"><button class="outline" onclick="modal.close()">ปิด</button></div></dialog>
@@ -211,6 +215,7 @@ function render(){
  el('count').textContent=basket.length;
 }
 function show(html){el('content').innerHTML=html;if(!modal.open)modal.showModal()}
+function ordersView(){if(window.KF_SALES)window.KF_SALES.history();else show('<h2>คำสั่งซื้อของฉัน</h2><p>กำลังโหลดระบบคำสั่งซื้อ กรุณาลองใหม่</p>')}
 function cartView(){show('<h2>ตะกร้าหนังสือ</h2>'+(basket.map(i=>'<div class="row"><span>'+books[i][0]+'</span><button class="outline" onclick="removeBook('+i+')">นำออก</button></div>').join('')||'<p>ตะกร้ายังว่าง</p>')+'<p class="price">รวม ฿'+basket.reduce((a,i)=>a+books[i][2],0)+'</p>'+(basket.length?'<form id="deliveryForm"><label class="field">อีเมลสำหรับรับหนังสือ PDF<input id="deliveryEmail" type="email" required autocomplete="email" placeholder="name@gmail.com"></label><p class="note">ขั้นตอนนี้บันทึกอีเมลเพื่อทดลองหน้า QR เท่านั้น ยังไม่มีการส่งไฟล์</p><button class="primary" type="submit">ดู QR ตามยอดรวม</button></form>':''));if(basket.length){el('deliveryEmail').value=profile?.email||sessionStorage.getItem('kf_delivery_email')||'';el('deliveryForm').onsubmit=e=>{e.preventDefault();sessionStorage.setItem('kf_delivery_email',el('deliveryEmail').value.trim());showPaymentQR()}}}
 function removeBook(i){basket=basket.filter(x=>x!==i);render();cartView()}
 async function sendTestMail(){const status=el('testMailStatus'),button=el('testMailButton'),email=sessionStorage.getItem('kf_delivery_email');if(!email){status.textContent='กรุณากรอกอีเมลในตะกร้าก่อน';return}const {data:{session}}=await sb.auth.getSession();if(!session){status.textContent='กรุณาเข้าสู่ระบบก่อนส่งไฟล์ทดสอบ';return}button.disabled=true;status.textContent='กำลังส่งไฟล์ทดสอบ…';try{const response=await fetch(window.CFG.url+'/functions/v1/bookstore-test-mail',{method:'POST',headers:{'Authorization':'Bearer '+session.access_token,'apikey':window.CFG.key,'Content-Type':'application/json'},body:JSON.stringify({email})});const result=await response.json();if(!response.ok)throw new Error(result.error||'ส่งไม่สำเร็จ');status.textContent='ระบบส่งไฟล์ทดสอบแล้ว กรุณาตรวจกล่องจดหมายและสแปม'}catch(error){status.textContent='ยังส่งไม่ได้ '+error.message}finally{button.disabled=false}}
@@ -236,12 +241,7 @@ function authView(signup){
 async function authSubmit(signup){const email=el('email').value,password=el('password').value;el('authMessage').textContent='กำลังดำเนินการ…';try{const {data,error}=signup?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email,password});if(error)throw error;if(data.session){profile=data.session.user;loadDemo(profile.id);refreshAccount();accountView()}else el('authMessage').textContent='โปรดตรวจอีเมลเพื่อยืนยันบัญชี'}catch(e){el('authMessage').textContent=e.message}}
 function refreshAccount(){el('account').textContent=member?displayName()+' ▾':'เข้าสู่ระบบ';render()}
 async function signOut(){const {error}=await sb.auth.signOut();if(error){show('<p>ออกจากระบบไม่สำเร็จ</p>');return}profile=null;loadDemo(null);refreshAccount();accountView()}
-function ordersView(){if(!member)return accountView();show('<h2>คำสั่งซื้อของฉัน</h2>'+(orders.map(o=>'<div style="border:1px solid #d8e0ed;border-radius:12px;padding:12px;margin-top:12px"><b>คำสั่งซื้อ #'+o.id+'</b><p>'+o.date.toLocaleString('th-TH')+'</p>'+''+'<span class="tag">ข้อมูลคำสั่งซื้อจำลองเดิม · ไม่ใช่การชำระเงินจริง</span></div>').join('')||'<p>ยังไม่มีคำสั่งซื้อ</p>'))}
 function libraryView(){show('<h2>คลังหนังสือของฉัน</h2><p>ยังไม่มีหนังสือในคลัง</p>')}
-function orderDetail(id){const o=orders.find(x=>x.id===id);if(!o)return;show('<span class="tag">ORDER TRACKING</span><h2>ติดตามคำสั่งซื้อ #'+id+'</h2><p class="muted">'+o.date.toLocaleString('th-TH')+'</p><div style="border-left:3px solid #248caa;padding-left:14px"><p>✓ รับคำสั่งซื้อแล้ว</p><p>• รายการนี้เป็นข้อมูลทดลอง</p><p>• ไม่มีการจัดส่งไฟล์จริง</p></div>'+''+'<button class="outline" onclick="emailPreview('+id+')">ดูตัวอย่างอีเมลยืนยัน</button>')}
-function emailPreview(id){const o=orders.find(x=>x.id===id);if(!o)return;show('<span class="tag">ตัวอย่างอีเมล · ยังไม่ส่งจริง</span><h2>ยืนยันคำสั่งซื้อ #'+id+'</h2><div style="background:#f5f7fb;border-radius:12px;padding:14px"><p>สวัสดีสมาชิก</p><p>นี่คือตัวอย่างอีเมลจากรายการทดลอง ไม่มีการส่งจริง</p>'+''+'<p>ยังไม่มีไฟล์ PDF จริงสำหรับจัดส่ง</p><p>ทีม KhaoFeed Books</p></div><button class="outline" onclick="orderDetail('+id+')">กลับไปติดตามคำสั่งซื้อ</button>')}
-const originalOrdersView=ordersView;
-ordersView=function(){if(!member)return accountView();show('<h2>คำสั่งซื้อของฉัน</h2>'+(orders.map(o=>'<div style="border:1px solid #d8e0ed;border-radius:12px;padding:12px;margin-top:12px"><b>คำสั่งซื้อ #'+o.id+'</b><p>'+o.date.toLocaleString('th-TH')+'</p><span class="tag">รายการทดลองเดิม</span><div class="row"><button class="outline" onclick="orderDetail('+o.id+')">ติดตามคำสั่งซื้อ</button></div></div>').join('')||'<p>ยังไม่มีคำสั่งซื้อ</p>'))};
 function isDark(){return document.documentElement.dataset.theme==='dark'}
 function applyTheme(){let dark;try{dark=JSON.parse(localStorage.getItem('kf_dark'))}catch{}if(typeof dark!=='boolean')dark=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';el('themeToggle').textContent=dark?'☀':'☾';el('themeToggle').title=dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด';if(el('themeLabel'))el('themeLabel').textContent=dark?'มืด':'สว่าง'}
 function toggleTheme(){localStorage.setItem('kf_dark',JSON.stringify(!isDark()));applyTheme()}
