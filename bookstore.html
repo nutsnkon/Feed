@@ -49,6 +49,7 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
 
 .demo-cart{display:inline-flex;align-items:center;gap:6px;max-width:100%;flex:0 0 auto}
 .demo-badge{white-space:nowrap;background:#fff1c2;color:#603c00;border:1px solid #c49232;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700;line-height:1.3}
+.live-description{overflow-wrap:anywhere;white-space:pre-wrap}.live-catalog-note{margin:.75rem 0}
 </style>
 </head>
 <body>
@@ -56,8 +57,8 @@ html[data-theme="dark"] .menu-item:hover,html[data-theme="dark"] .outline:hover{
 <main>
 <section class="hero"><div><div class="eyebrow">DIGITAL BOOKSTORE</div><h1>ร้านหนังสือออนไลน์</h1><p>เลือกอ่านหนังสือ PDF ที่เหมาะกับคุณ</p><button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">เลือกดูหนังสือ ↓</button></div><div class="stack" aria-hidden="true"><div class="mini">✦</div><div class="mini">◈</div></div></section>
 <section id="catalog"><div class="section"><div><div class="tag">BOOK CATALOG</div><h2>หนังสือแนะนำ</h2></div><input class="search" id="search" placeholder="ค้นหาชื่อหนังสือ"></div>
-<div class="filters" id="filters"></div><div class="grid" id="books"></div></section>
-<p class="note" id="demo-note">หน้าตัวอย่าง • หนังสือและราคาเป็นข้อมูลสมมติ • ยังไม่มีการรับชำระเงินจริง</p>
+<div class="filters" id="filters"></div><p class="note live-catalog-note" id="catalogStatus" role="status" hidden></p><div class="grid" id="books"></div></section>
+<p class="note" id="demo-note">รายการจากร้านแสดงราคาที่เจ้าของกำหนด • ตะกร้าเดิมใช้ทดลองเท่านั้น • ยังไม่เปิดสั่งซื้อหนังสือจากร้าน</p>
 </main>
 <dialog id="modal"><div id="content"></div><div class="row"><button class="outline" onclick="modal.close()">ปิด</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -72,10 +73,34 @@ let category='ทั้งหมด',basket=[],owned=[],member=false,orders=[],u
 function persist(){if(!uid)return;try{localStorage.setItem('kf_book_demo_'+uid,JSON.stringify({owned,orders}))}catch{}}
 function loadDemo(id){uid=id;member=!!id;owned=[];orders=[];if(id)try{const s=JSON.parse(localStorage.getItem('kf_book_demo_'+id)||'{}');owned=s.owned||[];orders=(s.orders||[]).map(o=>({...o,date:new Date(o.date)}))}catch{}}
 const el=id=>document.getElementById(id),modal=el('modal');
+let publishedCatalog=[];
+const catalogPrice=new Intl.NumberFormat('th-TH',{style:'currency',currency:'THB'});
+function appendCatalogCard(row){
+ const make=(tag,txt,klass)=>{const n=document.createElement(tag);n.textContent=txt;if(klass)n.className=klass;return n};
+ const card=make('article','','book'),cover=make('div','','cover');
+ cover.style.setProperty('--a','#174b87');cover.style.setProperty('--b','#248caa');
+ cover.append(make('small','KHAOFEED / BOOKS'),make('strong',row.title),make('small','PDF EDITION'));
+ card.append(cover,make('span','หนังสือจากร้าน · PDF','tag'),make('h3',row.title));
+ if(row.description)card.append(make('p',row.description,'live-description'));
+ card.append(make('div',row.price_satang===0?'ฟรี':catalogPrice.format(row.price_satang/100),'price'),make('p','ยังไม่เปิดสั่งซื้อ','note'));
+ el('books').prepend(card);
+}
+async function loadPublishedCatalog(){
+ try {
+  const {data,error}=await sb.rpc('kf_bookstore_public_catalog').limit(500);
+  if(error||!Array.isArray(data))throw Error('Catalog unavailable');
+  publishedCatalog=data.filter(x=>typeof x.title==='string'&&typeof x.description==='string'&&Number.isInteger(x.price_satang)&&x.price_satang>=0);
+  el('catalogStatus').hidden=true;render();
+ }catch{el('catalogStatus').hidden=false;el('catalogStatus').textContent='โหลดรายการจากร้านไม่สำเร็จ กรุณารีเฟรชเพื่อลองใหม่';}
+}
 function render(){
-el('filters').innerHTML=['ทั้งหมด','การเงิน','พัฒนาตัวเอง','เทคโนโลยี'].map(x=>'<button class="pill '+(x===category?'active':'')+'" onclick="filter(\''+x+'\')">'+x+'</button>').join('');
+el('filters').innerHTML=['ทั้งหมด','หนังสือจากร้าน','การเงิน','พัฒนาตัวเอง','เทคโนโลยี'].map(x=>'<button class="pill '+(x===category?'active':'')+'" onclick="filter(\''+x+'\')">'+x+'</button>').join('');
 const list=books.map((b,i)=>({b,i})).filter(({b})=>(category==='ทั้งหมด'||b[1]===category)&&b[0].toLowerCase().includes(el('search').value.toLowerCase()));
-el('books').innerHTML=list.map(({b,i})=>'<article class="book"><div class="cover" style="--a:'+b[3]+';--b:'+b[4]+'"><small>KHAOFEED / BOOKS</small><strong>'+b[0]+'</strong><small>PDF EDITION</small></div><span class="tag">'+b[1]+' · PDF</span><h3>'+b[0]+'</h3><div class="price">฿'+b[2]+'</div><button class="outline" onclick="detail('+i+')">ดูรายละเอียด</button></article>').join('')||'<p class="empty">ไม่พบหนังสือที่ค้นหา</p>';
+el('books').innerHTML=list.map(({b,i})=>'<article class="book"><div class="cover" style="--a:'+b[3]+';--b:'+b[4]+'"><small>KHAOFEED / BOOKS</small><strong>'+b[0]+'</strong><small>PDF EDITION</small></div><span class="tag">'+b[1]+' · PDF</span><h3>'+b[0]+'</h3><div class="price">฿'+b[2]+'</div><button class="outline" onclick="detail('+i+')">ดูรายละเอียด</button></article>').join('');
+ const term=el('search').value.trim().toLowerCase();
+ const live=(category==='ทั้งหมด'||category==='หนังสือจากร้าน')?publishedCatalog.filter(x=>x.title.toLowerCase().includes(term)):[];
+ for(const row of [...live].reverse())appendCatalogCard(row);
+ if(!list.length&&!live.length)el('books').innerHTML='<p class="empty">ไม่พบหนังสือที่ค้นหา</p>';
 el('count').textContent=basket.length;
 }
 function filter(x){category=x;render()}
@@ -117,7 +142,7 @@ function isDark(){return document.documentElement.dataset.theme==='dark'}
 function applyTheme(){let dark;try{dark=JSON.parse(localStorage.getItem('kf_dark'))}catch{}if(typeof dark!=='boolean')dark=matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';el('themeToggle').textContent=dark?'☀':'☾';el('themeToggle').title=dark?'เปลี่ยนเป็นโหมดสว่าง':'เปลี่ยนเป็นโหมดมืด';if(el('themeLabel'))el('themeLabel').textContent=dark?'มืด':'สว่าง'}
 function toggleTheme(){localStorage.setItem('kf_dark',JSON.stringify(!isDark()));applyTheme()}
 applyTheme();el('themeToggle').onclick=toggleTheme;window.addEventListener('storage',e=>{if(e.key==='kf_dark')applyTheme()});
-el('cart').onclick=cartView;el('library').onclick=()=>member?libraryView():accountView();el('account').onclick=accountView;el('search').oninput=render;render();
+el('cart').onclick=cartView;el('library').onclick=()=>member?libraryView():accountView();el('account').onclick=accountView;el('search').oninput=render;render();loadPublishedCatalog();
 sb.auth.getSession().then(({data})=>{profile=data.session?.user||null;loadDemo(profile?.id||null);refreshAccount()}).catch(()=>{});
 sb.auth.onAuthStateChange((_event,session)=>{profile=session?.user||null;if((profile?.id||null)!==uid)loadDemo(profile?.id||null);refreshAccount()});
 
