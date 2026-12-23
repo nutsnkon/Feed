@@ -75,6 +75,22 @@ html body{background:var(--kf-bg);color:var(--kf-text);font-family:Inter,'IBM Pl
 @media(prefers-reduced-motion:reduce){.kf-feed *{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important}}
 
 
+.kf-cinema{padding:16px;min-width:0}
+.kf-cinema-heading{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.kf-cinema-heading h2{font-weight:700;font-size:1.25rem;letter-spacing:-.035em}
+.kf-cinema-heading a{display:flex;align-items:center;gap:4px;color:var(--kf-primary);font-weight:600;font-size:.875rem}
+.kf-cinema-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kf-cinema-list a{display:block;min-width:0;font-size:.91rem;font-weight:600;line-height:1.4}
+.kf-cinema-list small{color:var(--kf-muted);font-weight:500;display:block;margin-top:4px}
+.kf-film-art{display:grid;position:relative;place-items:center;aspect-ratio:16/9;background:linear-gradient(130deg,#111631,#5936a9);border-radius:12px;overflow:hidden;margin-bottom:8px;color:white}
+.kf-film-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kf-film-art svg{position:relative;background:#0f172ac9;border-radius:50%;padding:8px}
+.kf-cinema-list a:hover .kf-film-art svg{background:#6d28d9}
+@media(max-width:540px){
+ .kf-cinema-list{grid-template-columns:1fr}
+ .kf-cinema-list a{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:12px}
+ .kf-film-art{margin:0}
+}
 /* Shared Cinema-inspired top navigation */
 .kf-feed .kf-header{flex-wrap:wrap}.kf-header .kf-section-nav{display:flex;align-items:center;gap:clamp(8px,1.5vw,24px);flex-shrink:0;white-space:nowrap;margin-inline:8px;font-weight:650;font-size:15px}.kf-section-nav a,.kf-section-nav .kf-section-disabled{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:5px 7px;color:var(--kf-muted);text-decoration:none;border-radius:9px}.kf-section-nav a[aria-current=page]{color:var(--kf-primary);font-weight:800;background:var(--kf-soft)}.kf-section-nav a:hover{background:var(--kf-soft);color:var(--kf-text)}.kf-section-disabled{opacity:.7}.kf-section-disabled small{font-size:10px;color:var(--kf-muted);font-weight:500}@media(max-width:900px){.kf-header .kf-section-nav{flex:1 0 100%;order:10;justify-content:center;margin:0;padding-top:5px;border-top:1px solid var(--kf-line)}.kf-section-nav a,.kf-section-disabled{min-height:36px;font-size:14px;gap:3px;padding:3px 5px}.kf-section-disabled small{font-size:9px}}@media(max-width:360px){.kf-header .kf-section-nav{gap:4px}.kf-section-nav a,.kf-section-disabled{font-size:13px;padding-inline:4px}}
 </style>
@@ -297,6 +313,47 @@ function uniqueVideos(list,existing=[]){
 }
 const feedNavIcons={'หน้าแรก':Home,'ข่าวด่วน':Flame,'ไอที':Laptop,'เศรษฐกิจ':BarChart3,'กีฬา':Trophy,'คลิปสั้น':Play,'ที่บันทึกไว้':Bookmark,'เกม':Gamepad2,'บัญชี':User};
 const feedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function CinemaPicks(){
+ const cinema='https://khaofeed-books.pages.dev/cinema';
+ const [films,setFilms]=useState([]);
+ const [series,setSeries]=useState(false);
+ useEffect(()=>{
+  const controller=new AbortController();
+  const {signal}=controller;
+  const timer=setTimeout(()=>controller.abort(),8000);
+  async function publishedFilms(){
+   if(!sb)return;
+   const {data,error}=await sb.from('kf_cinema_films').select('title,genre,youtube_id')
+    .eq('published',true).order('created_at',{ascending:false}).limit(3).abortSignal(signal);
+   if(!signal.aborted&&!error&&Array.isArray(data)){
+    setFilms(data.filter(f=>f.title&&/^[\w-]{11}$/.test(f.youtube_id)));
+   }
+  }
+  // Only advertise the series once the live cinema page declares support.
+  async function checkSeries(){
+   const response=await fetch(cinema,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!response.ok)return;
+   const html=await response.text();
+   if(!signal.aborted&&html.includes('<meta name="kf-series" content="beast-master">'))setSeries(true);
+  }
+  Promise.allSettled([publishedFilms(),checkSeries()]).then(()=>clearTimeout(timer));
+  return ()=>{clearTimeout(timer);controller.abort()};
+ },[]);
+ const picks=series?[{title:'ผู้ควบคุมสัตว์อสูร',genre:'ซีรีส์ · Sky the AI movie'},...films.slice(0,2)]:films;
+ if(!picks.length)return null;
+ return <section className="kf-panel kf-cinema" aria-labelledby="kf-cinema-title">
+  <div className="kf-cinema-heading"><h2 id="kf-cinema-title">ดูเพลินแนะนำ</h2><a href={cinema}>ดูทั้งหมด <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+  <div className="kf-cinema-list">{picks.map(f=>
+   <a key={f.youtube_id||'series'} href={cinema+(!f.youtube_id?'#series':series?'#film/'+f.youtube_id:'#catalog')}>
+    <span className="kf-film-art" aria-hidden="true">
+     {f.youtube_id&&<img alt="" loading="lazy" referrerPolicy="no-referrer" src={'https://i.ytimg.com/vi/'+f.youtube_id+'/hqdefault.jpg'} onError={e=>{e.currentTarget.hidden=true}}/>}
+     <Play size={32} fill="currentColor"/>
+    </span>
+    <span>{f.title}<small>{f.genre}</small></span>
+   </a>
+  )}</div>
+ </section>
+}
 function App(){
  const [dark,setDark]=useState(()=>document.documentElement.classList.contains('dark'));
  const [newsPhase,setNewsPhase]=useState(sb?'loading':'ready');
@@ -356,6 +413,7 @@ function App(){
     <div><span className="kf-kicker"><Radio size={15}/> KHAOFEED / NEWSROOM</span><h2>อ่านข่าวให้ทัน<br/>เข้าใจให้ไว</h2><p>ข่าวไทย คลิปสั้น และประเด็นที่น่าติดตาม พร้อมลิงก์ไปยังต้นฉบับเมื่อมี</p><a href="#news-feed" className="kf-hero-action">สำรวจฟีดข่าว <ArrowDown size={16}/></a></div>
     <div className="kf-orbit" aria-hidden="true"><div className="kf-orbit-card"><Newspaper size={37}/><b>NEWS FEED</b><span>KHAOFEED</span></div></div>
   </section>}
+  {cat==='ทั้งหมด'&&!q&&!tag&&<CinemaPicks/>}
   <section id="stories" className={'my-2 p-3 '+card}><h2 className="font-bold">สตอรี่วันนี้</h2><p className="text-xs opacity-60">คลิปข่าวยอดวิวสูง · แตะเพื่อดูและเลื่อนต่อ</p><div className="mt-3 flex gap-3 overflow-x-auto no-scrollbar">{storyItems.length?storyItems.map((v,i)=><button key={v.id} onClick={()=>setStory(i)} className="w-28 shrink-0 text-left"><img src={v.thumbnail} alt="" className="aspect-[4/5] w-full rounded-xl object-cover"/><b className="mt-1 block text-xs line-clamp-2">{v.title}</b><span className="text-xs opacity-60">{Number(v.view_count).toLocaleString('th-TH')} วิว</span>{v.published_at&&<time className="block text-xs opacity-60">{new Date(v.published_at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bangkok'})}</time>}</button>):<p className="text-sm opacity-70">{trending.length?'ดูครบแล้ว กลับมาเมื่อมีคลิปใหม่':'ยังไม่มีคลิปพร้อมเล่น กรุณาลองรีเฟรชภายหลัง'}</p>}</div></section>
   <div className="px-3 space-y-2 lg:px-0">
    <label className="relative block md:hidden"><Search size={18} className="absolute left-3 top-3 opacity-50"/><input className="f" style={{paddingLeft:38}} placeholder="ค้นหาข่าว" value={q} onChange={e=>setQ(e.target.value)}/></label>
