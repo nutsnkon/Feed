@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>จัดการหนังสือ PDF | KhaoFeed</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#183050;font:16px/1.5 system-ui,sans-serif}main{max-width:56rem;margin:auto;padding:1.25rem}a{color:#244eb4}h1{line-height:1.2;margin:.5rem 0}h2{margin:.2rem 0 .75rem}.panel{background:white;padding:clamp(1rem,4vw,1.6rem);margin:1rem 0;border:1px solid #dae3f1;border-radius:16px}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}label{display:grid;gap:.3rem;margin:.8rem 0;font-weight:600}input,textarea,button{font:inherit}input,textarea{min-width:0;width:100%;padding:.6rem;color:inherit;background:#fff;border:1px solid #889ab7;border-radius:8px}textarea{resize:vertical}button{border:1px solid #244eb4;border-radius:8px;padding:.6rem .9rem;background:#244eb4;color:white;cursor:pointer}button.secondary{background:white;color:#244eb4}button:disabled{opacity:.65;cursor:wait}small,p{overflow-wrap:anywhere}small{color:#415978}.status{min-height:1.5rem;font-weight:600}.error{color:#a22424}ul{list-style:none;padding:0}li{border-top:1px solid #e2e9f4;padding:.8rem 0}li strong{overflow-wrap:anywhere}.row div{min-width:0}[hidden]{display:none!important}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script defer src="./config.js"></script>
+<script defer src="./bookstore-admin.js"></script>
+</head>
+<body><main>
+<a href="./bookstore.html">กลับหน้าร้าน</a>
+<div class="row"><h1>จัดการหนังสือ PDF</h1><button id="logout" class="secondary" type="button" hidden>ออกจากระบบ</button></div>
+<p>เพิ่มหนังสือ เก็บ PDF แบบส่วนตัว และตั้งราคาขาย ข้อมูลจากหน้านี้ยังไม่แสดงหน้าร้านหรือเปิดรับเงิน</p>
+<p id="status" class="status" role="status" aria-live="polite">กำลังตรวจสิทธิ์…</p>
+<section class="panel" id="login-panel" hidden>
+<h2>เข้าสู่ระบบแอดมิน</h2>
+<form id="login">
+<label>อีเมล <input id="email" type="email" autocomplete="username" required></label>
+<label>รหัสผ่าน <input id="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">เข้าสู่ระบบ</button>
+</form>
+</section>
+<div id="admin" hidden>
+<section class="panel" id="editor">
+<h2 id="editor-title">เพิ่มหนังสือ</h2>
+<form id="book-form">
+<label>ชื่อหนังสือ <input id="title" maxlength="150" required></label>
+<label>คำอธิบาย <textarea id="description" rows="3" maxlength="2000"></textarea></label>
+<label>ราคา (บาท) <input id="price" type="text" inputmode="decimal" placeholder="เช่น 129.00" maxlength="10" required></label>
+<small>ใส่ 0 สำหรับหนังสือฟรี</small>
+<label>ไฟล์ PDF <input id="pdf" type="file" accept="application/pdf,.pdf" aria-describedby="pdf-help" required></label>
+<small id="pdf-help">รับเฉพาะ PDF ไม่เกิน 10 MiB</small>
+<p class="row"><button type="submit">บันทึกหนังสือ</button><button type="button" id="cancel" class="secondary" hidden>ยกเลิกการแก้ไข</button></p>
+</form>
+</section>
+<section class="panel"><div class="row"><h2>หนังสือในคลังแอดมิน</h2><button type="button" id="refresh" class="secondary">โหลดรายการใหม่</button></div>
+<p id="list-status">ยังไม่มีหนังสือ</p><ul id="books"></ul></section>
+</div>
+</main></body></html>
